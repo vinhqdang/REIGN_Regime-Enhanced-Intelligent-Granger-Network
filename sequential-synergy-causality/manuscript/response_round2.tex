@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{parskip}
+\newcommand{\rev}[1]{\par\noindent\textbf{Comment.} \emph{#1}}
+\newcommand{\resp}{\par\noindent\textbf{Response.} }
+\newcommand{\chg}{\par\noindent\textbf{Changes.} }
+\setlist{itemsep=2pt,topsep=2pt}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Response to the Editor and Reviewers (second round)}\\[4pt]
+Manuscript: \emph{Anytime Valid Sequential Testing of Group Synergy in Interventional and Predictive Settings with an Application to Financial Markets}\\
+(second-round title: \emph{Anytime-Valid Sequential Testing of Group Synergy: Interventional and Predictive Formulations, with an Application to Financial Markets})\\
+Journal: Discover Applied Mathematics\quad Submission ID: 7d12c900-4ad8-499d-aff6-602fc39f5a1e\quad Version 2.0 $\rightarrow$ 3.0
+\end{center}
+
+Dear Dr Wang and Ms Shinde,
+
+Thank you for the decision and for the reviewers' second reports. Reviewer~1 recommends acceptance; Reviewer~2 recommends minor revision and finds the theory sound. We have made every requested wording change and run the four additional experiments Reviewer~2 asked for (a second placebo design, an enriched base forecaster, a variance-matched and light-tailed power study, and a holdout panel of assets never used before). All code and results are in the public repository, folder \texttt{experiments/revision} of \texttt{sequential-synergy-causality} (scripts \texttt{r19}--\texttt{r22}). Section, table and figure numbers below refer to the revised manuscript.
+
+\section*{Editor}
+
+\rev{Revise the title so that it reads as one concise sentence without punctuation.}
+\resp The title is now \emph{Anytime Valid Sequential Testing of Group Synergy in Interventional and Predictive Settings with an Application to Financial Markets}. It contains no colon, comma or hyphen and keeps the three pieces of information a reader needs: the method (anytime valid sequential testing), the object (group synergy in interventional and predictive settings) and the application.
+
+\rev{Include a separate section titled ``Declarations'' with the subheadings Ethical approval, Consent to participate and Consent to publish.}
+\resp The manuscript has a section titled \emph{Declarations} with these three items as separate subheadings (followed by Funding, Competing interests, Data availability, Code availability and Author contributions). We checked that it is present in the compiled file.
+
+\section*{Reviewer 1}
+
+\rev{The authors have successfully addressed all concerns; I recommend acceptance and suggest a final read-through for flow.}
+\resp Thank you. We read the manuscript through again. Besides the changes requested by Reviewer~2, we unified the names of the data panels, switched to numbered references (which also removes the duplicate ``Gr\"unwald et al.\ 2024'' label), aligned figure legends with the text, fixed the typesetting of file paths, and shortened several sentences.
+
+\section*{Reviewer 2}
+
+We thank Reviewer~2 for checking the theory again in detail and for the precise list of remaining points. We follow its numbering.
+
+\paragraph{2.1 ``A true null is rejected'' contradicts Theorem 8 as worded.}
+\resp Agreed. The abstract, Section~6.5 (\emph{Where the calibration fails}), Section~6.6 and the conclusion now say that the placebo satisfies the \emph{population} null (no cross-dependence), that the learned forecasters violate the \emph{prequential} null $H_0^{\mathrm{preq}}$ on these targets, and that this is consistent with Theorem~8, which concerns $H_0^{\mathrm{preq}}$ only (Remark~3).
+
+\paragraph{2.2 The placebo design also removes the $Y$--$Z$ dependence.}
+\resp This was an important point and it changes our reading. We added the placebo you proposed, which shifts $(A,B)$ jointly and keeps $(Y,Z)$ aligned, and ran both designs on the same random hypotheses ($150$ per family) for the stress indicators, hourly crypto, two contemporaneous families and two daily calibration families (Section~6.5 and new Table~8). For daily stress indicators the new placebo rejects almost as often as the real data: etf16 stress $47/150$ (real $58/150$) and stocks13 stress $41/150$ (real $36/150$), against $29/150$ and $12/150$ for the target-shift placebo. The gap between real and placebo rates that we had read as ``some genuine cross-sectional dependence in tail events'' therefore comes from the $Y$--$Z$ link that the first placebo destroyed, as you suspected; that sentence is withdrawn. For hourly crypto the new placebo rejects as often as or more often than the real data (returns $55/150$ against $41/150$; volatility $61/150$ against $79/150$), which confirms that the test over-rejects on these series. For the returns-and-volatility families both placebo designs reject in at most $4$ of $150$ hypotheses, so the calibration statement for those families stands under either design.
+
+\paragraph{2.3 The cause of the calibration failure is conjectured, not tested.}
+\resp We ran the test you suggested. Every forecaster's base was enriched with a HAR-type block (weekly and monthly means of the target and of the conditioner), which is shared by the additive and the joint model and so leaves validity untouched. For stress indicators this lowers the target-shift placebo rate substantially (etf16 $29\to13$, stocks13 $12\to3$, hourly12 $46\to22$ of $150$), so misspecification of the base forecaster, rather than the binary target as such, accounts for much of that failure. It does not remove the failure under the placebo that keeps $Y$--$Z$ aligned (etf16 $38/150$, stocks13 $22/150$, hourly12 $25/150$). For hourly crypto the HAR block roughly halves all three rates (returns $18$, $15$ and $17$ of $150$ for real data, target shift and source shift; volatility $29$, $28$ and $35$), but they stay well above $5\%$. We now say this in Section~6.5 and no longer state, without evidence, that the test ``would need a different forecaster''; we say instead that a richer base reduces the problem but does not remove it for these targets, so rejections there are still not interpreted. We did not implement a logistic link for the indicators; the HAR experiment already separates base-model misspecification from the other explanations, and we say that a logistic forecaster is left for future work.
+
+\paragraph{2.4 Proposition 11 should not be listed as a result of equal standing.}
+\resp Agreed. Table~2, the contributions list and the conclusion now state that the exclusion e-process is uninformative whenever $b_t<\delta$ and is not used on data; the time-uniform bound of Proposition~12 is the instrument we use.
+
+\paragraph{2.5 Proposition 12 does not bound population synergy.}
+\resp Agreed; we reformulated rather than correct for the noise floor. Proposition~12 is now described everywhere (Section~5.5, Section~5.6, Table~2, Section~6.5, Appendix~B) as a bound on the average conditional advantage of the learned joint forecaster, which already contains the estimation penalty, and we state that it does not exclude population synergy above the reported levels. We did not add a Clark--West correction because, as shown in the appendix, its conditional mean is not guaranteed to be centred, so it would give an estimate without a guarantee.
+
+\paragraph{2.6 The power analysis.}
+\resp We ran the variance-matched and light-tailed designs you proposed (Section~6.4, new Table~5).
+\begin{itemize}
+\item \emph{Variance-matched relaxation.} With the injected term scaled per triple to carry exactly $10\%$, $20\%$ or $40\%$ of the variance, relaxing the truncation and winsorisation ($c=6$, no winsorisation) never raises power and lowers it at the family-wise threshold (at $40\%$: $0.05$ instead of $0.28$ for stocks13 returns, $0.05$ instead of $0.15$ for etf16 volatility), while the rejection rate under a true null on real noise rises to $0.075$ and $0.20$. The robustness choices are therefore not the cause of the low power.
+\item \emph{Light-tailed series.} Injecting the same interaction into rank-Gaussian versions of the same real series raises power, clearly for etf16 volatility ($0.65$ instead of $0.30$ at $1/\alpha$, $0.43$ instead of $0.15$ at $660/\alpha$, at $40\%$) and slightly for stocks13 returns ($0.45$ and $0.35$ instead of $0.43$ and $0.28$). Heavy tails are part of the explanation, but power stays well below the simulated values, so the rest comes from the dependence structure of the real series (for example time-varying volatility, which the ranks preserve). We say this in the text.
+\item \emph{The $\delta^{-2}$ claim.} We removed it. The text now says that the detection times cannot be used to estimate an exponent: the proposition concerns an oracle bet, $\delta$ in loss units is not linear in $c$, and the medians are taken over rejecting replications and censored at $T=2500$.
+\end{itemize}
+
+\paragraph{2.7 Tuning constants chosen on the same data.}
+\resp We did both things you offered. (i) The likely direction of the bias is stated (Section~6.5): the truncation and the winsorisation were introduced after earlier analyses of these data showed instability caused by extreme observations, so if they bias anything it is toward fewer rejections. (ii) We downloaded a holdout panel of twelve daily assets never used in any earlier analysis (EFA, EEM, IWM, VNQ, LQD, IEF, SLV, DBA, FXE, FXY, XBI, SMH; conditioner SPY; December 2016 to December 2026) and ran the test with every constant unchanged (Section~6.5, \emph{Holdout panel}). For lagged structures there is no family-wise rejection (returns $1/660$ and volatility $3/660$ at the raw level). In the contemporaneous structure, returns give none, and volatility gives one (IWM volatility with the two bond funds LQD and IEF, $\log_{10}E=4.65$ against $4.12$), which mirrors the single contemporaneous hourly-volatility rejection of the main search. Both placebo designs reject at most $3/150$ hypotheses in every holdout family. The holdout reproduces the main-search pattern.
+
+\paragraph{2.8 Scope of the headline conclusion.}
+\resp All four points are done. (a) The abstract, Section~6.6 and the conclusion now distinguish the lagged families (Granger-type prediction) from the contemporaneous ones (contemporaneous interaction). (b) Section~6.6 mentions the single family-wise rejection among returns and volatility (hourly12 volatility, contemporaneous) and the corresponding holdout rejection. (c) The abstract states that the test fails on smooth, near-deterministic signals. (d) The text on the group-sequential comparator now says that its level was held in our simulation, that this is empirical, and that it is not guaranteed because the score is not i.i.d.\ and its variance is estimated.
+
+\paragraph{Minor 1 (two ``Gr\"unwald et al.\ 2024'').} Resolved by switching to Springer's numbered reference style, in which the two works are cited by number.
+\paragraph{Minor 2 (Figure 3 legend).} Redrawn; the legend now reads ``original clipped test'' and ``ANTE-SG (add-vs-joint)'', as in the text.
+\paragraph{Minor 3 (underscores in paths).} The manuscript now uses T1 font encoding, so underscores in file names and the repository name are real underscore characters in the PDF and survive copy and text extraction. We checked this on the compiled file.
+\paragraph{Minor 4 (Table B1 placement; reference order).} Table~B1 is now fixed in place inside Appendix~B, before the reference list. With numbered references the list is ordered by first citation, which is the convention of the style.
+\paragraph{Minor 5 (panel names).} Panels are now referred to by their codes throughout (etf16, stocks13, world6, hourly12, crypto10 and the new holdout12), defined once in Table~6; for example ``stocks13 volatility''.
+
+\bigskip
+Sincerely,\\
+Quang-Vinh Dang\\
+British University Vietnam, Hung Yen, Vietnam\quad vinh.dq4@buv.edu.vn\quad ORCID 0000-0002-3877-8024
+
+\end{document}

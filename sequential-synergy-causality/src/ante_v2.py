@@ -62,7 +62,7 @@ def _lags(series, t, p):
     return [series[t - 1 - j] for j in range(p)]
 
 
-def make_features(Y, A, B, cond, p, contemp=False, feat_clip=None, extra=None):
+def make_features(Y, A, B, cond, p, contemp=False, feat_clip=None, extra=None, har=False):
     """Return t -> dict of feature vectors for the models
     base, A, B, add, joint.
       base  : 1, Y-lags, conditioning-lags
@@ -79,6 +79,11 @@ def make_features(Y, A, B, cond, p, contemp=False, feat_clip=None, extra=None):
         base = [1.0] + _lags(Y, t, p)
         for z in cond:
             base += _lags(z, t, p)
+        if har:
+            # HAR-type persistence block (weekly and monthly means of the past),
+            # shared by every model so validity is unaffected
+            for z in [Y] + list(cond):
+                base += [float(np.mean(z[max(0, t - 5):t])), float(np.mean(z[max(0, t - 22):t]))]
         la = _lags(A, t, p)
         lb = _lags(B, t, p)
         if contemp:
@@ -112,7 +117,7 @@ MODELS = ("base", "A", "B", "add", "joint")
 
 
 def run_errors(Y, A, B, cond=None, p=1, contemp=False, forget=0.995, ridge=1e-2,
-               feat_clip=None, extra=None, models=MODELS):
+               feat_clip=None, extra=None, models=MODELS, har=False):
     """One pass of forgetting-RLS predictors.  Returns (pred, err) arrays of shape
     (T, len(models)); row t holds predictions made BEFORE seeing Y_t
     (F_{t-1}-measurable) and the realised errors Y_t - pred_t.  Rows t < p are 0."""
@@ -121,7 +126,7 @@ def run_errors(Y, A, B, cond=None, p=1, contemp=False, forget=0.995, ridge=1e-2,
     B = np.asarray(B, float)
     cond = [np.asarray(z, float) for z in (cond or [])]
     T = len(Y)
-    feats = make_features(Y, A, B, cond, p, contemp, feat_clip, extra)
+    feats = make_features(Y, A, B, cond, p, contemp, feat_clip, extra, har)
     f0 = feats(p)
     rls = {k: ForgettingRLS(len(f0[k]), forget=forget, ridge=ridge) for k in models}
     pred = np.zeros((T, len(models)))

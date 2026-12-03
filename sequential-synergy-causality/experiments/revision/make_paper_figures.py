@@ -122,8 +122,31 @@ for ax, (k, v) in zip(axs, d["datasets"].items()):
 axs[0].set_ylabel("power (40 real triples)"); axs[0].legend(fontsize=7)
 plt.tight_layout(); plt.savefig(os.path.join(FIG, "fig_semisyn.png")); plt.close()
 
+
+# ---- power and detection time (R10), labels as in the text ------------------
+d = J("r10_power_sweep")
+rows = d["rows"]
+c = np.array([r["c"] for r in rows])
+fig, ax = plt.subplots(figsize=(7.5, 4))
+ax2 = ax.twinx()
+for key, lab, col in (("legacy", "original clipped test", "#7f7f7f"), ("v2", "ANTE-SG (add-vs-joint)", "#1f77b4")):
+    pw = np.array([r[key]["power"] for r in rows]); lo = np.array([r[key]["lo"] for r in rows]); hi = np.array([r[key]["hi"] for r in rows])
+    ax.plot(c, pw, "o-", color=col, label=f"power: {lab}")
+    ax.fill_between(c, lo, hi, color=col, alpha=0.15)
+    med = np.array([r[key]["detect_time"]["median"] for r in rows], float)
+    dlo = np.array([r[key]["detect_time"]["lo"] for r in rows], float); dhi = np.array([r[key]["detect_time"]["hi"] for r in rows], float)
+    ax2.plot(c, med, "s--", color=col, ms=4, label=f"median detection time: {lab}")
+    ax2.fill_between(c, dlo, dhi, color=col, alpha=0.08)
+ax.axhline(0.05, color="k", ls=":", lw=0.8)
+ax.set_xlabel("interaction coefficient $c$")
+ax.set_ylabel("power (Wilson 95% band)")
+ax2.set_ylabel("median detection time (bootstrap band)")
+h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+ax.legend(h1 + h2, l1 + l2, fontsize=7, loc="center right")
+plt.savefig(os.path.join(FIG, "fig_power.png")); plt.close()
+
 # ---- direct copies ------------------------------------------------------
-for src, dst in (("r11_interventional.png", "fig_interv_typeI.png"), ("r10_power_sweep.png", "fig_power.png"),
+for src, dst in (("r11_interventional.png", "fig_interv_typeI.png"),
                  ("r13_crisis_trajectories.png", "fig_traj.png"), ("r8_portfolio_variance_control.png", "fig_pv.png"),
                  ("r7_billio_connectedness.png", "fig_billio.png")):
     s = os.path.join(RES, src)

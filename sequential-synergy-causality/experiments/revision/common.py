@@ -133,6 +133,7 @@ PANELS = {
     "world6": ("world_indices_returns.csv", "US_SP500"),
     "hourly12": ("famous_hourly_returns.csv", "SPY"),
     "crypto10": ("crypto_hourly_returns.csv", "BTC-USD"),
+    "holdout12": ("holdout_returns.csv", "SPY"),         # daily, 12 assets never used before, cond SPY
 }
 
 

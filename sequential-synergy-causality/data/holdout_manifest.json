@@ -1,0 +1,20 @@
+{
+  "tickers": [
+    "SPY",
+    "EFA",
+    "EEM",
+    "IWM",
+    "VNQ",
+    "LQD",
+    "IEF",
+    "SLV",
+    "DBA",
+    "FXE",
+    "FXY",
+    "XBI",
+    "SMH"
+  ],
+  "start": "2016-12-06",
+  "end": "2026-12-02",
+  "n_days": 2511
+}

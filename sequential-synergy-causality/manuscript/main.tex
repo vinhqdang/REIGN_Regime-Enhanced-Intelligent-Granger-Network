@@ -3,7 +3,7 @@
 %% Springer Nature sn-jnl template, author-year reference style.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
 
 %%%% Standard Packages
 \usepackage{graphicx}%
@@ -20,6 +20,7 @@
 \usepackage{algorithmicx}%
 \usepackage{algpseudocode}%
 \usepackage{listings}%
+\usepackage[T1]{fontenc}%
 
 %% Theorem styles
 \theoremstyle{thmstyleone}%
@@ -52,7 +53,7 @@
 
 \begin{document}
 
-\title[Anytime-Valid Sequential Testing of Group Synergy]{Anytime-Valid Sequential Testing of Group Synergy: Interventional and Predictive Formulations, with an Application to Financial Markets}
+\title[Anytime Valid Sequential Testing of Group Synergy]{Anytime Valid Sequential Testing of Group Synergy in Interventional and Predictive Settings with an Application to Financial Markets}
 
 \author*[1]{\fnm{Quang-Vinh} \sur{Dang}}\email{vinh.dq4@buv.edu.vn}
 
@@ -75,11 +76,11 @@ null, power one and a high-probability detection-time bound for an oracle bet, a
 extension, and bounds on the size of synergy that can be excluded, and we state sufficient
 conditions under which a rejection can be read as an $A\times B$ interaction. Simulations show
 that the procedure holds its level under continuous monitoring, including heavy-tailed,
-correlated and nonstationary nulls, but that its power on real financial noise is low: an injected lagged interaction carrying $40\%$ of the variance of a daily return series is detected in fewer than half of real triples. Type-I control for population-level nulls is checked by simulation and by
-placebo calibration on real data, not proved. In a fully specified search of $27{,}027$ hypotheses over financial
-panels we find no statistically significant super-additive predictive group effect in daily and
-weekly returns and volatility, where the evidence matches a placebo null; for stress indicators and
-hourly crypto data the test rejects a true placebo null in $10$--$40\%$ of hypotheses, and we do not interpret
+correlated and nonstationary nulls; it fails on smooth, near-deterministic signals, and its power on real financial noise is low (an injected lagged interaction carrying $40\%$ of the variance of a daily return series is detected in fewer than half of real triples). Type-I control for population-level nulls is checked by simulation and by
+two placebo designs on real data, not proved. In a fully specified search of $27{,}027$ hypotheses over financial
+panels, confirmed on a holdout panel of assets never used before, we find no statistically significant super-additive predictive group effect in the lagged families of daily and
+weekly returns and volatility, where the evidence matches placebo nulls. For binary stress indicators and
+hourly crypto series the placebo satisfies the population null but the learned forecasters violate the prequential null, so the test over-rejects; we do not interpret
 rejections there as synergy.}
 
 \keywords{anytime-valid inference, e-processes, testing by betting, synergy, group synergy, predictive synergy, Granger causality}
@@ -173,7 +174,7 @@ bet we prove validity only, and evaluate power empirically.
 
 \item \textbf{Groups, exclusion and multiplicity.} A $k$-way extension contrasts an
 additive with an all-interaction forecaster (Corollary~\ref{cor:group}); an
-\emph{exclusion} e-process against persistent synergy (Proposition~\ref{prop:excl}) and a time-uniform upper bound on the running average of the conditional synergy (Proposition~\ref{prop:avg}) quantify what can be ruled out; e-Bonferroni and e-BH control family-wise error and FDR
+\emph{exclusion} e-process against persistent synergy (Proposition~\ref{prop:excl}; it is uninformative whenever the two forecasts nearly agree, $b_t<\delta$, and we do not use it on data) and a time-uniform upper bound on the running average of the conditional advantage of the learned joint forecaster (Proposition~\ref{prop:avg}) quantify what can be ruled out about these forecasters; e-Bonferroni and e-BH control family-wise error and FDR
 across many hypotheses.
 
 \item \textbf{A precise isolation analysis.} We show when the add-versus-joint contrast
@@ -186,7 +187,7 @@ additivity alone is not enough.
 heavy-tailed, correlated, nonstationary and nonlinear alternatives, with Monte Carlo
 uncertainty throughout. A formally specified financial search over daily, weekly and
 hourly panels, three target types and four lag structures ($27{,}027$ hypotheses) finds no family-wise detection in daily and weekly returns and volatility, and the real-data evidence there coincides with a placebo null;
-the placebo also shows that the test is \emph{not} calibrated for binary stress indicators or hourly crypto series, so rejections there are not interpreted. We report the power of the test on real noise,
+the placebo also shows that the learned forecasters violate the prequential null on binary stress indicators and hourly crypto series, so the test over-rejects there and rejections are not interpreted; a second placebo design, an enriched base forecaster and a holdout panel of assets never used before refine and confirm these findings. We report the power of the test on real noise,
 which is low, and we show that physical turbulence data, a natural positive control, fail a placebo check.
 \end{enumerate}
 
@@ -717,8 +718,7 @@ Let $\lambda_1,\dots,\lambda_K>0$ be a grid fixed before the data are seen. With
 realised forecasters. For $m$ hypotheses replace $\alpha$ by $\alpha/m$.
 \end{proposition}
 
-This is the bound reported in Section~\ref{subsec:exp-fin}. It is valid whatever the data are, but it concerns the conditional mean of the score under the learned forecasters and shares with the other results the
-reading of Remark~\ref{rem:notpop}.
+This is the bound reported in Section~\ref{subsec:exp-fin}. It is valid whatever the data are, but it bounds the average \emph{conditional advantage of the learned joint forecaster} over the learned additive one. That quantity already contains the out-of-sample estimation penalty of Section~\ref{subsec:cw} (the realised mean score is negative in every financial family), so the bound does not exclude population synergy above the stated level; it excludes only an average advantage of these forecasters of that size (Remark~\ref{rem:notpop}).
 
 \subsection{Many hypotheses}\label{subsec:multi}
 
@@ -730,7 +730,7 @@ maximum, which is not an e-value); if $\tau$ depends on all streams, each null i
 whole-panel past. The price is a threshold of $m/\alpha$: $\log_{10}(m/\alpha)=4.1$ for $m=660$ and
 $4.9$ for $m=4400$, against $1.3$ at $m=1$, so detection takes roughly $3$--$4$ times longer, or the detectable
 $\delta$ is $1.8$--$2$ times larger. Zero family-wise detections are therefore weak evidence of
-absence on their own, and absence statements use the time-uniform bound on average synergy of Proposition~\ref{prop:avg}, with the same multiplicity correction.
+absence on their own, and statements about what is ruled out use the time-uniform bound of Proposition~\ref{prop:avg}, with the same multiplicity correction; that bound concerns the average conditional advantage of the learned joint forecaster, not population synergy.
 
 \subsection{Algorithm and a summary of guarantees}\label{subsec:algo}
 
@@ -781,8 +781,8 @@ ANTE-SG validity (truncated loss, bound $b_t$) & Proved (Thm~\ref{thm:sgvalid}) 
 Clipped-score validity & Fails in general (Ex.~\ref{ex:clipfail}) & valid only for the clipped null or under conditional symmetry \\
 Power one, detection time & Proved (Thm~\ref{thm:consistency}, Prop.~\ref{prop:latency}) & oracle fixed bet or fixed grid; persistent $\delta$ \\
 Power of the plug-in bet & Empirical & --- \\
-Exclusion of persistent synergy $\ge\delta$ & Proved (Prop.~\ref{prop:excl}) & grid threshold $|G|/\alpha$ \\
-Time-uniform upper bound on average synergy & Proved (Prop.~\ref{prop:avg}) & for the realised forecasters; any data \\
+Exclusion of persistent synergy $\ge\delta$ & Proved (Prop.~\ref{prop:excl}), but uninformative whenever $b_t<\delta$; not used on data & grid threshold $|G|/\alpha$ \\
+Time-uniform upper bound on the average conditional advantage of the learned joint forecaster & Proved (Prop.~\ref{prop:avg}); not a bound on population synergy & any data; includes the estimation penalty \\
 $\Syn_{\mathrm{aj}}=0$ under additivity & Proved under (S1)--(S3) & population least squares \\
 Isolation without (S1)--(S3) & False (Prop.~\ref{prop:isolation}d) & --- \\
 Population null $\Rightarrow H_0^{\mathrm{preq}}$ & Not implied (Rem.~\ref{rem:notpop}) & --- \\
@@ -893,8 +893,7 @@ N10 (persistent sources) & $0/200$ & $\mathbf{34/200}$ $[0.124,0.228]$ & $0/200$
 (realised source correlation $0.36$, $T=2500$, $500$ replications per $c$; the figures at family-wise thresholds below use $150$ other replications and agree within the intervals), ANTE-SG's power is $0.07$ $[0.05,0.09]$ at $c=0.1$, $0.78$ $[0.74,0.81]$ at $c=0.2$ and $\ge0.998$ for
 $c\ge0.3$, with false-rejection $0.000$ at $c=0$; the original test reaches only $0.34$ at $c=0.2$ and $0.60$--$0.69$ for $c\ge0.3$.
 At the family-wise thresholds the picture is less favourable (150 replications): at $c=0.2$ power falls from $0.83$ at $1/\alpha$ to $0.06$ at $m/\alpha$ with $m=660$ and $0.03$ with $m=4400$; at $c=0.3$ it is $0.99$, $0.77$ and $0.61$, and at $c=0.45$ it is $1.00$ throughout.
-The median detection time of ANTE-SG falls from $1346$ $(1256,1438)$ at $c=0.2$ to $140$ $(132,147)$ at $c=0.9$ (bootstrap intervals), directionally consistent with the $\delta^{-2}$ scaling of Proposition~\ref{prop:latency}
-(the effect grows $4.5$-fold while the median detection time falls $9.6$-fold; the proposition is for an oracle bet and a different score, and we do not claim the bound is tight). For the original test, power dips at the largest $c$ ($0.69\to0.63$, within Monte Carlo error: the intervals overlap) and latency rises ($1095\to1473$, outside Monte Carlo error because that test's scale estimator degrades);
+The median detection time of ANTE-SG falls from $1346$ $(1256,1438)$ at $c=0.2$ to $140$ $(132,147)$ at $c=0.9$ (bootstrap intervals). We do not use this as evidence for the $\delta^{-2}$ scaling of Proposition~\ref{prop:latency}: that proposition concerns an oracle fixed bet; the effect $\delta$ in loss units does not scale linearly with $c$; and the medians are taken over rejecting replications and are censored at $T=2500$, so no exponent can be read off these figures (a $\delta^{-2}$ law would predict a fall of about $20$-fold over this range, the observed fall is $9.6$-fold). For the original test, power dips at the largest $c$ ($0.69\to0.63$, within Monte Carlo error: the intervals overlap) and latency rises ($1095\to1473$, outside Monte Carlo error because that test's scale estimator degrades);
 ANTE-SG's power is monotone within its intervals and its latency non-increasing in $c\ge0.2$ (Fig.~\ref{fig:power}). Theorem~\ref{thm:consistency} and Proposition~\ref{prop:latency} apply to ANTE-SG with $\psi_t$ replaced by the normalised score $u_t$ ($c=1$) and a
 fixed bet; the plug-in bet is evaluated here only empirically.
 
@@ -960,7 +959,7 @@ Group-sequential O'Brien--Fleming (raw score) & --- & $0/250$ $[0,0.015]$ & $1.0
 
 On detection of the DGP built for the add-versus-joint contrast, batch SURD and PEID are as accurate as ANTE-SG (AUC $1.00$ each; the original test, $0.992$, and interaction information, $0.865$, are below), so ANTE-SG does not dominate
 the batch estimators and is not claimed to; they answer a different question and return a value without an error guarantee under repeated looks, which is what the permutation-based entry measures. The group-sequential tests
-applied to the raw per-step synergy score are valid at their $15$ pre-planned looks and powerful, with nominal errors below $0.05$ because their variance is estimated and the raw score is conservative; they are the appropriate
+applied to the raw per-step synergy score held their level at their $15$ pre-planned looks in this simulation and were powerful; their validity here is empirical, not guaranteed, because the score is not i.i.d.\ and its variance is estimated (the observed error was below $0.05$, consistent with a conservative raw score). They are the appropriate
 classical reference, and ANTE-SG's advantage over them is not accuracy at a pre-planned look but validity at \emph{any} stopping time. Gaussian PID and the other decompositions assign positive synergy to
 $Y=A+B$ because their estimand is ``information about $Y$ available only from $A$ and $B$ jointly''; we do not describe this as an error. The SURD/PEID rows for additive mechanisms are therefore a difference in estimand,
 not a failure. The distributional Granger test of \citet{jha2026} is a sequential test of a single source and cannot express a group.
@@ -977,11 +976,27 @@ for them, so the cross term is almost fully explained by the own-quadratic terms
 the test measures the \emph{predictive gain} from the cross term, which does not depend on the sign of the covariance, so negative covariance does not make a pair ``sub-additive'' in this sense. Capital saturates the $10^{15}$ cap for most cross-asset pairs.
 
 \paragraph{Semi-synthetic power on real noise.} To measure power on genuine financial noise, we inject a known lagged interaction into real series: $Y'_t=z(C)_t+\beta\,z(A)_{t-1}z(B)_{t-1}$ for $40$ random real triples of each of two datasets
-(daily stock returns conditioned on SPY; daily ETF volatility conditioned on $|$SPY$|$), re-standardised predictably. At $\beta=0$ (Type-I on real noise) the single-hypothesis rejection rate is $0.025$ and $0.050$ ($40$ triples each), and no triple reaches a family-wise threshold.
+(stocks13 returns conditioned on SPY; etf16 volatility conditioned on $|$SPY$|$), re-standardised predictably. At $\beta=0$ (Type-I on real noise) the single-hypothesis rejection rate is $0.025$ and $0.050$ ($40$ triples each), and no triple reaches a family-wise threshold.
 Power is low even for large injected terms (Fig.~\ref{fig:semisyn}): at $\beta=0.5$, an injected term that carries on average $40\%$ ($35\%$) of the variance of $Y'$, power is $0.43$ ($0.25$) at the single-hypothesis threshold, $0.28$ ($0.13$) at the $m=660$ family-wise threshold and
-$0.23$ ($0.13$) at $m=4400$; $0.8$ power is not reached on the grid. A natural suspicion is that the truncated loss and the feature winsorisation, which make the test robust, are responsible, because the injected term (a product of two heavy-tailed standardised returns)
-concentrates its variance in a few extreme days. We tested this by relaxing both (truncation level $c=6$, no winsorisation) on the same triples: power at the family-wise thresholds is still at most $0.075$ ($0.10$) at $\beta=0.5$, and the single-hypothesis power is $0.33$ and $0.38$ with the injected term carrying $54\%$ and $68\%$ of the variance (the comparison is not variance-matched), while the
-rejection rate at $\beta=0$, a true null on real noise, rises to $0.075$ and $0.20$. Relaxing the robustness therefore brings no material gain at the family-wise thresholds and costs validity on real data; we could not isolate the cause of the low power; the practical consequence for interpretation is that a family-wise non-rejection does \emph{not} show that no interaction exists. Section~\ref{subsec:exp-fin} accordingly reports bounds on the average synergy of the learned forecasters.
+$0.23$ ($0.13$) at $m=4400$; $0.8$ power is not reached on the grid. To find out why, we repeated the study with the injection scaled \emph{per triple} so that the injected term carries exactly $10\%$, $20\%$ or $40\%$ of the variance of $Y'$, in three variants on the same triples: the default test; a relaxed test (truncation level $c=6$, no winsorisation); and the default test applied to rank-Gaussian versions of the three real series, which keep their ranks and serial dependence pattern but have light tails (Table~\ref{tab:matched}). At equal variance share, relaxing the robustness choices does not raise power and lowers it at the family-wise thresholds (at a $40\%$ share: $0.05$ instead of $0.28$ for stocks13 returns and $0.05$ instead of $0.15$ for etf16 volatility at $m=660$), while the rejection rate at a $0\%$ share, a true null on real noise, rises to $0.075$ and $0.20$. Removing the heavy tails raises power, clearly for etf16 volatility ($0.65$ instead of $0.30$ at the single-hypothesis threshold and $0.43$ instead of $0.15$ at $m=660$, at a $40\%$ share) and slightly for stocks13 returns ($0.45$ and $0.35$ instead of $0.43$ and $0.28$). Heavy tails are therefore part of the explanation and the robustness choices are not; but even with light tails power stays well below the near-perfect power seen in simulation for comparable shares, so the remaining shortfall comes from the dependence structure of the real series (for example time-varying volatility, which ranks preserve). The practical consequence for interpretation is that a family-wise non-rejection does \emph{not} show that no interaction exists. Section~\ref{subsec:exp-fin} accordingly reports bounds on the average conditional advantage of the learned forecasters.
+
+\begin{table}[h]
+\caption{Variance-matched injection study ($40$ real triples per panel; per-triple scaling to a fixed variance share; Wilson $95\%$ intervals in the result files). Power at the single-hypothesis threshold $1/\alpha$ and at the family-wise threshold for $m=660$. Default: $c=3$, winsorisation at $\pm5$; relaxed: $c=6$, no winsorisation; rank-Gaussian: default test on rank-Gaussian versions of the three real series}\label{tab:matched}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccc}
+\toprule
+Panel & Variant & share $0$ & share $0.1$ & share $0.2$ & share $0.4$ \\
+\midrule
+stocks13 returns & default & $0.03$ / $0.00$ & $0.13$ / $0.05$ & $0.28$ / $0.08$ & $0.43$ / $0.28$ \\
+ & relaxed & $0.08$ / $0.00$ & $0.08$ / $0.00$ & $0.15$ / $0.00$ & $0.28$ / $0.05$ \\
+ & rank-Gaussian & $0.00$ / $0.00$ & $0.20$ / $0.03$ & $0.30$ / $0.15$ & $0.45$ / $0.35$ \\
+etf16 volatility & default & $0.05$ / $0.00$ & $0.13$ / $0.08$ & $0.23$ / $0.10$ & $0.30$ / $0.15$ \\
+ & relaxed & $0.20$ / $0.03$ & $0.23$ / $0.03$ & $0.23$ / $0.03$ & $0.30$ / $0.05$ \\
+ & rank-Gaussian & $0.08$ / $0.00$ & $0.20$ / $0.00$ & $0.40$ / $0.13$ & $0.65$ / $0.43$ \\
+\botrule
+\end{tabular*}
+\footnotetext{Entries are power at $1/\alpha$ / power at $660/\alpha$. For etf16 volatility the realised shares of the default and relaxed variants are slightly below target ($0.09$, $0.17$, $0.32$) because the injected term is correlated with the target series.}
+\end{table}
 
 \begin{figure}[h]
 \centering
@@ -1001,13 +1016,13 @@ The $k$-way test (Corollary~\ref{cor:group}) is validated on synthetic data: a p
 the number of hypotheses per panel and setting is $N'\binom{N'-1}{2}$ with $N'$ the number of assets other than the conditioner. The search space is written down in \texttt{experiments/revision/results/r5\_search\_space.json} before the scan ran.
 It has three target types: returns, volatility ($|r|$), and stress indicators (the indicator that $|r_t|$ exceeds the expanding $90\%$ quantile of its own past); and four structures, chosen in advance in the spirit of pre-specified lag grids \citep{choi2026}: lag $1$, lag $5$ (daily panels), weekly aggregation ($5$-day sums, lag $1$) and
 a contemporaneous variant (sources at time $t$; this is labelled ``contemporaneous interaction'', not Granger prediction). There are $43$ settings (``families'') and $27{,}027$ hypotheses in total; after removing the $132$ tuples that appear identically in the ETF
-and stock panels (shared assets GLD, SPY, TLT, USO, VIX) about $26{,}900$ are distinct. The search is \emph{not} pre-registered. Earlier exploratory scans of related questions (volatility, stress and crypto targets, other frequencies) preceded the grid, which was fixed before it was run but designed after those
+and stock panels (etf16 and stocks13 share GLD, SPY, TLT, USO and VIX) about $26{,}900$ are distinct. The search is \emph{not} pre-registered. Earlier exploratory scans of related questions (volatility, stress and crypto targets, other frequencies) preceded the grid, which was fixed before it was run but designed after those
 results were known; the assets and panels were chosen by the author as a standard set, not by selecting on outcomes, and no hypothesis was dropped. The tuning constants ($\rho=0.995$, $\gamma=0.9$, warm-up $50$) were set in that earlier work on the same data, and the truncation level $c=3$ and winsorisation at $\pm5$ before this scan
-but after seeing those earlier results, so the anytime-valid guarantee, which requires constants fixed independently of the series under test, holds for them only as a matter of design discipline. We therefore report each family with its own
+but after seeing those earlier results, so the anytime-valid guarantee, which requires constants fixed independently of the series under test, holds for them only as a matter of design discipline. The constants were not chosen to make detections more or less frequent, but the truncation and the winsorisation were introduced after earlier analyses of these data had shown instability caused by extreme observations; if they bias anything on these data it is towards fewer rejections, the direction that would favour a non-rejection. To check this we also run the test, with every constant unchanged, on a holdout panel of twelve assets never used in any earlier analysis (holdout12, below). We therefore report each family with its own
 family-wise threshold $m/\alpha$ and also a global threshold with $m=27{,}027$ ($\log_{10}(m/\alpha)=5.73$); e-values are combined by e-Bonferroni, which is valid under arbitrary dependence among the overlapping hypotheses.
 
 \begin{table}[h]
-\caption{Datasets (all public). Panels used in the search: the number of hypotheses is given for each (target, structure) setting}\label{tab:datasets}
+\caption{Datasets (all public). Panels used in the search: the number of hypotheses is given for each (target, structure) setting. Panels are referred to by these codes throughout; for example, ``stocks13 volatility'' is the volatility target of the stocks13 panel}\label{tab:datasets}
 \footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{2.4cm}p{3.8cm}p{2.2cm}p{2.6cm}}
 \toprule
@@ -1018,6 +1033,7 @@ stocks13 & 13 daily stocks and assets, conditioner SPY & $T=2512$ & $660$ \\
 world6 & 6 daily equity indices, conditioner US S\&P & $T=2138$ & $30$ \\
 hourly12 & 12 hourly stocks and assets, conditioner SPY & $T=3328$ & $495$ \\
 crypto10 & 10 hourly crypto assets, conditioner BTC & $T=16{,}761$ & $252$ \\
+holdout12 & 12 daily assets never used before (EFA, EEM, IWM, VNQ, LQD, IEF, SLV, DBA, FXE, FXY, XBI, SMH), conditioner SPY, Dec 2016--Dec 2026; holdout check only & $T=2511$ & $660$ \\
 Synthetic VAR / interventional & ground truth & $2500$--$5000$ steps & simulations \\
 Turbulence signals & four scale-resolved signals (not used as evidence) & $21{,}760$ & --- \\
 \botrule
@@ -1027,7 +1043,7 @@ Turbulence signals & four scale-resolved signals (not used as evidence) & $21{,}
 
 \paragraph{Results.} Table~\ref{tab:scan} summarises the search and Fig.~\ref{fig:scan} shows the distribution of running-maximum evidence per hypothesis. For \emph{returns and volatility in daily and weekly panels},
 $26$ families containing $18{,}360$ hypotheses give $143$ raw rejections ($0.8\%$, below the nominal $5\%$ as expected for a conservative e-process) and, at the family-wise threshold of their own family, \emph{no} rejection in any of the
-$22$ daily and weekly families (etf16: $0/10{,}920$; stocks13: $0/5280$; world6: $0/180$), for lag $1$, lag $5$, weekly and contemporaneous structures alike. The single family-wise rejection among stock and ETF returns and volatility is one of $495$ hourly stock-volatility
+$22$ daily and weekly families (etf16: $0/10{,}920$; stocks13: $0/5280$; world6: $0/180$), for lag $1$, lag $5$, weekly and contemporaneous structures alike. The single family-wise rejection among returns and volatility outside crypto is one of $495$ hourly12 volatility
 hypotheses in the contemporaneous structure ($\log_{10}E=4.24$ against a threshold of $4.00$); it does not survive the global threshold. The largest running-maximum evidence in any daily or weekly returns/volatility family is $\log_{10}E=3.68$. The median final $\log_{10}E$ is $-0.24$ (a typical bet on synergy
 loses about $40\%$ of its stake).
 
@@ -1064,9 +1080,32 @@ under the placebo coincides with the real one up to the extreme tail (Fig.~\ref{
 the placebo median $-0.20$ to $-0.26$ and the real financial median $-0.27$ ($150$ real triples). The drift concentrates in the first third of the sample (median contribution $-0.17$ for finance, $-0.11$ for the simulated null), where the forgetting learners are still estimating
 the larger model, as the out-of-sample penalty of Section~\ref{subsec:cw} predicts, and is not driven by winning bets that later reverse (a running maximum above $0.3$ followed by a final value below $-0.3$ occurs for $13\%$ of finance triples and $8\%$--$11\%$ of simulated nulls).
 
-\emph{Where the calibration fails.} The same placebo applied to the families that do reject shows that the test is not calibrated there (Fig.~\ref{fig:placebo}). With a true null, hourly crypto returns reject in $76/200$ hypotheses ($0.38$, $[0.32,0.45]$; real data $53/200$) and hourly crypto volatility in $79/200$ ($0.40$; real $108/200$);
-binary stress indicators reject in $28/200$ ($0.14$) for the ETF panel, $19/200$ ($0.095$) for the stock panel and $56/200$ ($0.28$) for hourly stocks (real data: $68/200$, $56/200$ and $65/200$). For these targets the prequential null is evidently violated by the learned forecasters; we conjecture that the cause is the binary or extremely heavy-tailed nature of the series, with strong volatility clustering and a nonlinear link between the cross-product features and the target, but we have not tested it. In any case
-a rejection does not indicate an $A\times B$ interaction. For daily stress indicators the real rejection rates exceed the placebo rates ($0.34$ versus $0.14$; $0.28$ versus $0.095$), which suggests some genuine cross-sectional dependence in tail events beyond the test's own bias, but we cannot separate it from a misspecified forecaster.
+\emph{Where the calibration fails.} The same placebo applied to the families that do reject shows that the test is not calibrated there (Fig.~\ref{fig:placebo}). With the target shifted, hourly crypto returns reject in $76/200$ hypotheses ($0.38$, $[0.32,0.45]$; real data $53/200$) and hourly crypto volatility in $79/200$ ($0.40$; real $108/200$);
+binary stress indicators reject in $28/200$ ($0.14$) for etf16, $19/200$ ($0.095$) for stocks13 and $56/200$ ($0.28$) for hourly12 (real data: $68/200$, $56/200$ and $65/200$). The placebo satisfies the population null (no cross-dependence), but the learned forecasters violate the prequential null on these targets; this does not contradict Theorem~\ref{thm:sgvalid}, which concerns the prequential null only (Remark~\ref{rem:notpop}), and it means that a rejection here does not indicate an $A\times B$ interaction.
+
+Two further checks, on $150$ random hypotheses per family, sharpen this reading (Table~\ref{tab:placebo2}). First, shifting the target also destroys its dependence on the conditioner $Z$, which is not part of the null. A second placebo therefore shifts the two sources jointly and keeps $(Y,Z)$ aligned. For daily stress indicators it rejects almost as often as the real data (etf16 $47/150$ against $58/150$; stocks13 $41/150$ against $36/150$), so the excess of real over target-shift placebo rates is explained by the $Y$--$Z$ link and is not evidence of cross-sectional dependence in tail events. For hourly crypto it rejects as often as or more often than the real data. Second, to test whether a misspecified additive forecaster is responsible, we enrich the base of every forecaster with a HAR-type block (weekly and monthly means of the target and of the conditioner), which leaves validity untouched because both forecasters share it. This lowers the placebo rates substantially (for example the target-shift placebo for stress indicators from $29$, $12$ and $46$ to $13$, $3$ and $22$ of $150$, and all rates for crypto roughly by half), so misspecification of the base forecaster accounts for much of the failure. It does not remove it: with the enriched base the source-shift placebo still rejects in $15$--$25\%$ of hypotheses for stress indicators and in $11$--$23\%$ for crypto. A logistic forecaster for the indicators is left for future work. For the returns-and-volatility families both placebo designs reject in at most $4/150$ hypotheses, with either base.
+
+\begin{table}[h]
+\caption{Two placebo designs and an enriched base forecaster ($150$ random hypotheses per family; raw rejections, running maximum $E\ge20$). $Y$ shift: target shifted relative to $(A,B,Z)$. $(A,B)$ shift: the two sources shifted jointly, $(Y,Z)$ aligned. HAR: base of every forecaster enriched with weekly and monthly means of $Y$ and $Z$}\label{tab:placebo2}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
+\toprule
+ & \multicolumn{3}{c}{default base} & \multicolumn{3}{c}{HAR base} \\
+Family & real & $Y$ shift & $(A,B)$ shift & real & $Y$ shift & $(A,B)$ shift \\
+\midrule
+etf16 stress, lag 1 & $58$ & $29$ & $47$ & $51$ & $13$ & $38$ \\
+stocks13 stress, lag 1 & $36$ & $12$ & $41$ & $32$ & $3$ & $22$ \\
+hourly12 stress, lag 1 & $48$ & $46$ & $52$ & $25$ & $22$ & $25$ \\
+crypto10 returns, lag 1 & $41$ & $36$ & $55$ & $18$ & $15$ & $17$ \\
+crypto10 vol., lag 1 & $79$ & $64$ & $61$ & $29$ & $28$ & $35$ \\
+etf16 returns, contemp. & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+stocks13 volatility, contemp. & $1$ & $0$ & $0$ & $2$ & $0$ & $0$ \\
+etf16 volatility, lag 1 & $2$ & $3$ & $4$ & $2$ & $0$ & $0$ \\
+stocks13 returns, lag 1 & $0$ & $1$ & $2$ & $1$ & $2$ & $1$ \\
+\botrule
+\end{tabular*}
+\end{table}
+
 
 \begin{figure}[h]
 \centering
@@ -1090,21 +1129,22 @@ Because the bound uses the worst-case variance proxy $b_s^2$, it is conservative
 \caption{Running evidence $\log_{10}E_t$ across all hypotheses of two families (median, $95$th percentile, maximum). Shaded: the 2018 volatility spike, the 2020 COVID window and 2022; dashed: $1/\alpha$; dotted: family-wise threshold}\label{fig:traj}
 \end{figure}
 
-\paragraph{Truncation level and winsorisation.} For $200$ random hypotheses from each of daily stock volatility and daily ETF returns, varying the truncation level ($c=2,3,5$) and removing the feature winsorisation changes the raw rejection count by at most two hypotheses ($1$--$2/200$ at $c=2$, $0/200$ for $c=5$ or without winsorisation,
+\paragraph{Holdout panel.} Because the tuning constants were set in earlier work on the same data, we ran the test, with every constant unchanged, on a panel of twelve daily assets never used in any earlier analysis (holdout12 in Table~\ref{tab:datasets}; $660$ hypotheses per family). For lagged structures the picture is the same as in the main search: returns give $1/660$ raw and $0$ family-wise rejections (largest $\log_{10}E=1.40$) and volatility $3/660$ and $0$ ($1.50$). In the contemporaneous structure returns give $3/660$ and $0$, and volatility gives $6/660$ raw rejections and one family-wise rejection (IWM volatility with the bond funds LQD and IEF as sources, $\log_{10}E=4.65$ against a threshold of $4.12$; the same source pair produces the next two largest values). Both placebo designs reject in at most $3/150$ hypotheses in every holdout family. The holdout panel therefore reproduces the main-search pattern, including an isolated contemporaneous volatility rejection like the one in hourly12, which involves two nearly collinear sources and is a contemporaneous interaction, not Granger-type prediction.
+
+\paragraph{Truncation level and winsorisation.} For $200$ random hypotheses from each of stocks13 volatility and etf16 returns, varying the truncation level ($c=2,3,5$) and removing the feature winsorisation changes the raw rejection count by at most two hypotheses ($1$--$2/200$ at $c=2$, $0/200$ for $c=5$ or without winsorisation,
 $1/200$ at the default) and the median final $\log_{10}E$ stays between $-0.15$ and $-0.33$; the conclusions for daily returns and volatility are therefore not sensitive to these choices.
 
 \paragraph{Forgetting factor and the Clark--West diagnostic.} With forgetting factors from $0.98$ to $0.999$ the false-rejection rate is at most $0.010$ in every simulated null cell ($100$ replications each; Wilson upper limits up to $0.054$) and the real-data rejection rate at most $0.047$ ($150$ financial triples, $\rho=0.98$), and the median final
 $\log_{10}E$ stays between $-0.04$ and $-0.27$; $\rho=0.98$ makes the learners unstable (the Clark--West adjustment term explodes) and is not recommended. The Clark--West-adjusted mean score is $0.03$--$0.13$ for $\rho\in[0.99,0.999]$ on both simulated and financial data,
 which gives the size of the noise floor; as stated in Section~\ref{subsec:cw} we do not use it for inference.
 
-\paragraph{The pairwise layer.} \citet{billio2012} measure connectedness through pairwise Granger networks. On the same panels, the fraction of significant ordered pairs (Bonferroni at $0.05$) is $0.20$ for ETF returns and $0.78$ for ETF volatility at lag $1$
-($0.10$ and $0.61$ for stocks), and a rolling $252$-day window (raw $5\%$ level) gives a density of up to $0.55$ (ETFs) and $0.40$ (stocks) around the 2020 crash against a median of about $0.1$. Daily markets therefore have a strong pairwise layer, particularly in volatility. For $660$ stock-volatility triples, $145$ have both single-source tests
+\paragraph{The pairwise layer.} \citet{billio2012} measure connectedness through pairwise Granger networks. On the same panels, the fraction of significant ordered pairs (Bonferroni at $0.05$) is $0.20$ for etf16 returns and $0.78$ for etf16 volatility at lag $1$
+($0.10$ and $0.61$ for stocks13), and a rolling $252$-day window (raw $5\%$ level) gives a density of up to $0.55$ (etf16) and $0.40$ (stocks13) around the 2020 crash against a median of about $0.1$. Daily markets therefore have a strong pairwise layer, particularly in volatility. For the $660$ stocks13 volatility triples, $145$ have both single-source tests
 significant after conditioning on SPY ($29$ after Bonferroni), but only $4$ reach a raw ANTE-SG rejection and none a family-wise one: the pairwise structure is not accompanied by detectable super-additive structure.
 
 \subsection{Interpretation}\label{subsec:exp-interp}
 
-We summarise what the evidence supports, keeping the wording to the searched space. In daily and weekly returns and volatility of the panels examined, for lag $1$, lag $5$, weekly and contemporaneous structures, the ANTE-SG test finds no statistically significant super-additive predictive group effect
-at the family-wise level, and the real-data evidence has the distribution of a placebo null. Where significant evidence does appear (stress indicators; hourly crypto), a placebo test shows that the test rejects a true null in $10$--$40\%$ of hypotheses for these targets, so the rejections are not interpretable as synergy and the test would need a different forecaster or score (binary or heavy-tailed targets) to be usable there;
+We summarise what the evidence supports, keeping the wording to the searched space. In daily and weekly returns and volatility of the panels examined, the \emph{lagged} families (lag $1$, lag $5$ and weekly aggregation, which test Granger-type prediction) give no statistically significant super-additive predictive group effect at the family-wise level, and the real-data evidence has the distribution of both placebo nulls; the holdout panel of assets never used before shows the same. The \emph{contemporaneous} families test contemporaneous interaction rather than prediction; among them, daily returns and volatility give no family-wise rejection, while hourly12 volatility and holdout12 volatility each give one isolated family-wise rejection ($\log_{10}E=4.24$ and $4.65$ against thresholds of $4.00$ and $4.12$), the latter with two nearly collinear bond funds as sources. Where many rejections appear (stress indicators; hourly crypto), the placebo satisfies the population null but the learned forecasters violate the prequential null on these targets, so the test over-rejects there; this is consistent with Theorem~\ref{thm:sgvalid}, which concerns the prequential null only, and the rejections are not interpretable as synergy. A richer base forecaster reduces this over-rejection but does not remove it.
 We do not claim that synergy is absent from financial markets in general, and not even from the settings searched, for three reasons developed above: the test has low power on real financial noise even for large injected interactions (semi-synthetic power), the predictor class limits what can be detected,
 and non-rejection is a statement about these online forecasters (Remark~\ref{rem:notpop}).
 
@@ -1118,7 +1158,7 @@ anytime-valid procedure, is lower power than an oracle fixed-sample test at a si
 
 \paragraph{Arguments that do not hold.} Three tempting arguments are avoided here. (i) A validity proof for the group score by clipping fails, because clipping does not in general preserve the sign of the conditional mean
 (Example~\ref{ex:clipfail}). (ii) Isolation of an interaction from joint dependence does not follow from additivity of the mechanism: it needs orthogonality, which holds under independence or span conditions and can fail when sources are dependent and the mechanism lies outside the feature span (Proposition~\ref{prop:isolation}),
-and the four-model contrast is contaminated by redundancy and suppression. (iii) A real-data positive or negative control is only informative if the test has been calibrated against a placebo null on the same kind of data: smooth near-deterministic signals (turbulence), binary stress indicators and hourly crypto series show that the test can reject a true null there.
+and the four-model contrast is contaminated by redundancy and suppression. (iii) A real-data positive or negative control is only informative if the test has been calibrated against a placebo null on the same kind of data: smooth near-deterministic signals (turbulence), binary stress indicators and hourly crypto series show that, on data satisfying the population null, the learned forecasters can violate the prequential null, so the test over-rejects there.
 
 \paragraph{Limitations.} (1) A rejection means that the joint forecaster had a persistently positive conditional advantage over the additive one (Remark~\ref{rem:notpop}); reading it as an irreducible $A\times B$ interaction needs the conditions of Proposition~\ref{prop:isolation}, which cannot be checked in data, and reading it as causal needs an
 interventional design. (2) The prequential null is not implied by zero population synergy, so Type-I control for population-level nulls is established by simulation and placebo calibration, not by theorem; the simulations include heavy tails, GARCH, nonstationarity and correlated sources but are not exhaustive, and the test fails on smooth, near-deterministic signals such as the turbulence data.
@@ -1128,8 +1168,8 @@ interventional design. (2) The prequential null is not implied by zero populatio
 \paragraph{Future work.} Kernel or neural forecasters in the same betting scaffold, together with the sequential kernelised tests of \citet{podkopaev2023}; anytime-valid conditional-independence tests \citep{grunwald2024ci} to condition on confounders and move from predictive to causal readings;
 a sequential comparison with regret guarantees for the plug-in bet; and an information-theoretic instantiation in which a permutation-recentred PEID increment is bet on.
 
-\paragraph{Conclusion.} We introduced ANTE, an anytime-valid sequential test of group synergy with an interventional and a predictive formulation. It controls Type-I error uniformly over all stopping times for the sequential null of the interventional part and for the forecaster-comparison null of the predictive part (Theorems~\ref{thm:validity} and~\ref{thm:sgvalid}); for population-level nulls in real data, control is established only by simulation and placebo calibration. The test has power one and a high-probability detection-time bound for an oracle bet (Theorem~\ref{thm:consistency}, Proposition~\ref{prop:latency}), extends to $k$-way groups (Corollary~\ref{cor:group}), and comes with an exclusion e-process, a time-uniform bound on average synergy and a precise account of what a rejection means (Proposition~\ref{prop:isolation}).
-Empirically it holds its level under continuous monitoring and under a range of simulated stress nulls and, on real data, in daily returns and volatility (but not for binary stress indicators or hourly crypto, where it is miscalibrated), and in a fully specified search of financial data it finds no statistically significant super-additive predictive group effect in daily and weekly returns and volatility, with real-data evidence that matches a placebo null. The methodological result and the empirical finding are separate:
+\paragraph{Conclusion.} We introduced ANTE, an anytime-valid sequential test of group synergy with an interventional and a predictive formulation. It controls Type-I error uniformly over all stopping times for the sequential null of the interventional part and for the forecaster-comparison null of the predictive part (Theorems~\ref{thm:validity} and~\ref{thm:sgvalid}); for population-level nulls in real data, control is established only by simulation and placebo calibration. The test has power one and a high-probability detection-time bound for an oracle bet (Theorem~\ref{thm:consistency}, Proposition~\ref{prop:latency}), extends to $k$-way groups (Corollary~\ref{cor:group}), comes with a time-uniform bound on the average conditional advantage of the learned joint forecaster (Proposition~\ref{prop:avg}; the exclusion e-process of Proposition~\ref{prop:excl} is uninformative whenever $b_t<\delta$ and is not used on data), and with a precise account of what a rejection means (Proposition~\ref{prop:isolation}).
+Empirically it holds its level under continuous monitoring and under a range of simulated stress nulls and, on real data, in daily returns and volatility. On binary stress indicators and hourly crypto series the placebo satisfies the population null but the learned forecasters violate the prequential null, so the test over-rejects there. In a fully specified search of financial data, confirmed on a holdout panel, it finds no statistically significant super-additive predictive group effect in the lagged families of daily and weekly returns and volatility, with real-data evidence that matches placebo nulls; the contemporaneous families give two isolated volatility rejections. The methodological result and the empirical finding are separate:
 the first is a theorem and simulation record; the second is a finding about the specific panels searched.
 
 \backmatter
@@ -1328,7 +1368,7 @@ when $a_t=\mu_t$ and can otherwise have either sign; it is therefore a diagnosti
 
 \section{Average-synergy bounds by family}\label{secA:bounds}
 
-\begin{table}[h]
+\begin{table}[!ht]
 \caption{Time-uniform upper bound of Proposition~\ref{prop:avg} on the running-average conditional synergy of the learned forecasters (loss units per step), by family of the financial search
 (daily and weekly panels). $m$: hypotheses; ``mean $s$'': median over hypotheses of the realised mean score; the bound uses level $0.05/m$ and $K=22$ grid points; ``median'' and ``max'' are over the hypotheses of the family}\label{tab:avgbound}
 \footnotesize
@@ -1362,6 +1402,7 @@ world6 & vol & contemp & 30 & $-0.008$ & $0.081$ & $0.26$ \\
 \end{tabular}
 \end{table}
 
+\clearpage
 \end{appendices}
 
 \bibliography{sn-bibliography}
