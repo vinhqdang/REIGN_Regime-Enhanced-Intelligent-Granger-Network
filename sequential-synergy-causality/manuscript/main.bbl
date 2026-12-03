@@ -1,6 +1,6 @@
 %% BioMed_Central_Bib_Style_v1.01
 
-\begin{thebibliography}{50}
+\begin{thebibliography}{52}
 % BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
 \ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
 \ifx \binits  \undefined \def \binits#1{#1}\fi
@@ -546,7 +546,7 @@ arXiv preprint arXiv:2401.06864
 \endbibitem
 
 %%% 35
-\bibitem[\protect\citeauthoryear{Dang et~al.}{2026}]{dang2026reign}
+\bibitem[\protect\citeauthoryear{Dang et~al.}{2026a}]{dang2026reign}
 \begin{barticle}
 \bauthor{\bsnm{Dang}, \binits{Q.-V.}},
 \bauthor{\bsnm{Dinh}, \binits{M.N.}},
@@ -561,6 +561,38 @@ arXiv preprint arXiv:2401.06864
 \endbibitem
 
 %%% 36
+\bibitem[\protect\citeauthoryear{Dang et~al.}{2026b}]{dang2026spade}
+\begin{barticle}
+\bauthor{\bsnm{Dang}, \binits{Q.-V.}},
+\bauthor{\bsnm{Le}, \binits{D.}},
+\bauthor{\bsnm{Dinh}, \binits{M.N.}}:
+\batitle{{SPADE}: Spline additive-noise {DAG} estimation for interpretable
+  nonlinear causal discovery in managerial decision support}.
+\bjtitle{Array}
+\bvolume{32},
+\bfpage{101335}
+(\byear{2026})
+\doiurl{10.1016/j.array.2026.101335}
+\end{barticle}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Dang et~al.}{2026c}]{dang2026confide}
+\begin{barticle}
+\bauthor{\bsnm{Dang}, \binits{Q.-V.}},
+\bauthor{\bsnm{Nguyen}, \binits{N.-S.-A.}},
+\bauthor{\bsnm{Vo}, \binits{T.-B.-D.}}:
+\batitle{{CONFIDE}: {CON}formal free inference for distribution-free estimation
+  in causal competing risks}.
+\bjtitle{Mathematics}
+\bvolume{14}(\bissue{2}),
+\bfpage{383}
+(\byear{2026})
+\doiurl{10.3390/math14020383}
+\end{barticle}
+\endbibitem
+
+%%% 38
 \bibitem[\protect\citeauthoryear{Choi}{2026}]{choi2026}
 \begin{barticle}
 \bauthor{\bsnm{Choi}, \binits{I.}}:
@@ -575,7 +607,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 37
+%%% 39
 \bibitem[\protect\citeauthoryear{Wasserman et~al.}{2020}]{wasserman2020}
 \begin{barticle}
 \bauthor{\bsnm{Wasserman}, \binits{L.}},
@@ -590,7 +622,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 38
+%%% 40
 \bibitem[\protect\citeauthoryear{Johari et~al.}{2022}]{johari2022}
 \begin{barticle}
 \bauthor{\bsnm{Johari}, \binits{R.}},
@@ -606,7 +638,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 39
+%%% 41
 \bibitem[\protect\citeauthoryear{Pocock}{1977}]{pocock1977}
 \begin{barticle}
 \bauthor{\bsnm{Pocock}, \binits{S.J.}}:
@@ -620,7 +652,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 40
+%%% 42
 \bibitem[\protect\citeauthoryear{O'Brien and Fleming}{1979}]{obrienfleming1979}
 \begin{barticle}
 \bauthor{\bsnm{O'Brien}, \binits{P.C.}},
@@ -634,7 +666,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 41
+%%% 43
 \bibitem[\protect\citeauthoryear{Lan and DeMets}{1983}]{landemets1983}
 \begin{barticle}
 \bauthor{\bsnm{Lan}, \binits{K.K.G.}},
@@ -648,7 +680,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 42
+%%% 44
 \bibitem[\protect\citeauthoryear{Vovk and Wang}{2021}]{vovk2021}
 \begin{barticle}
 \bauthor{\bsnm{Vovk}, \binits{V.}},
@@ -662,7 +694,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 43
+%%% 45
 \bibitem[\protect\citeauthoryear{Wang and Ramdas}{2022}]{wang2022}
 \begin{barticle}
 \bauthor{\bsnm{Wang}, \binits{R.}},
@@ -676,7 +708,7 @@ arXiv preprint arXiv:2401.06864
 \end{barticle}
 \endbibitem
 
-%%% 44
+%%% 46
 \bibitem[\protect\citeauthoryear{Jha}{2026}]{jha2026}
 \begin{botherref}
 \oauthor{\bsnm{Jha}, \binits{A.}}:
@@ -687,7 +719,7 @@ arXiv preprint arXiv:2606.22230
 \end{botherref}
 \endbibitem
 
-%%% 45
+%%% 47
 \bibitem[\protect\citeauthoryear{Ljung}{1999}]{ljung1999}
 \begin{bbook}
 \bauthor{\bsnm{Ljung}, \binits{L.}}:
@@ -699,7 +731,7 @@ arXiv preprint arXiv:2606.22230
 \end{bbook}
 \endbibitem
 
-%%% 46
+%%% 48
 \bibitem[\protect\citeauthoryear{Dawid}{1984}]{dawid1984}
 \begin{barticle}
 \bauthor{\bsnm{Dawid}, \binits{A.P.}}:
@@ -713,7 +745,7 @@ arXiv preprint arXiv:2606.22230
 \end{barticle}
 \endbibitem
 
-%%% 47
+%%% 49
 \bibitem[\protect\citeauthoryear{Clark and West}{2007}]{clarkwest2007}
 \begin{barticle}
 \bauthor{\bsnm{Clark}, \binits{T.E.}},
@@ -728,7 +760,7 @@ arXiv preprint arXiv:2606.22230
 \end{barticle}
 \endbibitem
 
-%%% 48
+%%% 50
 \bibitem[\protect\citeauthoryear{Wilson}{1927}]{wilson1927}
 \begin{barticle}
 \bauthor{\bsnm{Wilson}, \binits{E.B.}}:
@@ -740,7 +772,7 @@ arXiv preprint arXiv:2606.22230
 \end{barticle}
 \endbibitem
 
-%%% 49
+%%% 51
 \bibitem[\protect\citeauthoryear{Rahimi and Recht}{2007}]{rahimirecht2007}
 \begin{bchapter}
 \bauthor{\bsnm{Rahimi}, \binits{A.}},
@@ -753,7 +785,7 @@ pp. \bfpage{1177}--\blpage{1184}
 \end{bchapter}
 \endbibitem
 
-%%% 50
+%%% 52
 \bibitem[\protect\citeauthoryear{Azuma}{1967}]{azuma1967}
 \begin{barticle}
 \bauthor{\bsnm{Azuma}, \binits{K.}}:
