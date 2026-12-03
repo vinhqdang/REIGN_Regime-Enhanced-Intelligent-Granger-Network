@@ -59,29 +59,7 @@
 
 \affil*[1]{\orgname{British University Vietnam}, \orgaddress{\city{Hung Yen}, \postcode{160000}, \country{Vietnam}}}
 
-\abstract{Does a \emph{group} of variables act on an outcome jointly, beyond the sum
-of its members' separate contributions, and can this be decided \emph{as data
-arrive}, stopping when the evidence is conclusive? Existing synergy measures
-(sufficient-cause interaction indices, joint-effect estimators, information-theoretic
-decompositions) are fixed-sample. We introduce ANTE, an anytime-valid sequential test
-of a super-additive synergy null built on testing by betting: a bounded interaction score is
-accumulated into a nonnegative capital process (an e-process), and Ville's inequality gives
-time-uniform Type-I error control under optional stopping. In the \emph{interventional} part
-(known randomised design) the null is sequential, $\theta_t\le0$ for all $t$, so stationarity
-is not required. In the \emph{predictive} part (ANTE-SG, for time series) the null compares two
-learned forecasters, an additive and a joint one, through a truncated-loss score whose bound is
-known before each observation; this makes the validity proof exact and replaces a clipping
-argument that we show to be invalid in general. We prove validity for the forecaster-comparison
-null, power one and a high-probability detection-time bound for an oracle bet, a $k$-way
-extension, and bounds on the size of synergy that can be excluded, and we state sufficient
-conditions under which a rejection can be read as an $A\times B$ interaction. Simulations show
-that the procedure holds its level under continuous monitoring, including heavy-tailed,
-correlated and nonstationary nulls; it fails on smooth, near-deterministic signals, and its power on real financial noise is low (an injected lagged interaction carrying $40\%$ of the variance of a daily return series is detected in fewer than half of real triples). Type-I control for population-level nulls is checked by simulation and by
-two placebo designs on real data, not proved. In a fully specified search of $27{,}027$ hypotheses over financial
-panels, confirmed on a holdout panel of assets never used before, we find no statistically significant super-additive predictive group effect in the lagged families of daily and
-weekly returns and volatility, where the evidence matches placebo nulls. For binary stress indicators and
-hourly crypto series the placebo satisfies the population null but the learned forecasters violate the prequential null, so the test over-rejects; we do not interpret
-rejections there as synergy.}
+\abstract{Can a group of variables act on an outcome jointly, beyond the sum of its members, and can this be decided as data arrive? We introduce ANTE, an anytime-valid sequential test of a super-additive synergy null built on testing by betting: a bounded interaction score feeds a nonnegative capital process whose crossing of $1/\alpha$ controls Type-I error over all stopping times. In the interventional part (known randomised design) the null is sequential, $\theta_t\le0$, so stationarity is not needed. In the predictive part (ANTE-SG, for time series) the null compares two learned forecasters through a truncated-loss score whose bound is known before each observation, which makes the validity proof exact; a clipping argument is shown to be invalid. We prove validity, power one and a detection-time bound for an oracle bet, a $k$-way extension and a bound on the joint forecaster's average advantage, with sufficient conditions for reading a rejection as an $A\times B$ interaction. Simulations show level control under heavy-tailed, correlated and nonstationary nulls; the test fails on smooth near-deterministic signals and has low power on real noise. In a specified search of $27{,}027$ financial hypotheses, confirmed on a holdout panel, the lagged families of daily and weekly returns and volatility show no significant super-additive predictive group effect, with evidence matching placebo nulls. For stress indicators and hourly crypto series the placebo satisfies the population null but the learned forecasters violate the prequential null, so the test over-rejects and we do not interpret those rejections.}
 
 \keywords{anytime-valid inference, e-processes, testing by betting, synergy, group synergy, predictive synergy, Granger causality}
 
@@ -302,7 +280,7 @@ address (P5) beyond comparing with it.
 \caption{Properties addressed by each strand. (P1) anytime-valid inference for an
 interaction contrast; (P2) anytime-valid causal inference; (P3) sequential inference for
 groups; (P4) predictive synergy; (P5) information-theoretic synergy.
-Entries describe the cited works as we read them.}\label{tab:gap}
+Entries describe the cited works as we read them}\label{tab:gap}
 \small
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{3.9cm}p{0.6cm}p{1.9cm}p{0.6cm}p{1.6cm}p{1.6cm}}
 \toprule

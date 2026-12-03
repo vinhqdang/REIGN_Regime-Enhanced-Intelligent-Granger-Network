@@ -153,3 +153,11 @@ for src, dst in (("r11_interventional.png", "fig_interv_typeI.png"),
     if os.path.exists(s):
         shutil.copy(s, os.path.join(FIG, dst))
 print(sorted(os.listdir(FIG)))
+
+# journal guideline: no titles inside illustrations -> crop the panel titles of the interventional figure
+from PIL import Image
+_f = os.path.join(FIG, "fig_interv_typeI.png")
+if os.path.exists(_f):
+    _im = Image.open(_f)
+    if _im.size[1] > 900:
+        _im.crop((0, int(_im.size[1] * 0.075), _im.size[0], _im.size[1])).save(_f)
