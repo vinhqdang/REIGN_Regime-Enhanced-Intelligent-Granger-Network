@@ -16,7 +16,7 @@ point-by-point response to the editor and reviewers.
 | `sn-bibliography.bib`, `main.bbl` | Bibliography |
 | `sn-jnl.cls`, `sn-mathphys-ay.bst`, `bst/` | Springer class and style files |
 | `figures/` | Figures (`fig_*.png` are drawn from the saved results by `experiments/revision/make_paper_figures.py`) |
-| `cover_letter.tex/.pdf` | Cover letter of the first submission (superseded) |
+| `cover_letter_round3.tex/.pdf` | Cover letter for the second revision; `cover_letter.tex` is the first-submission letter (superseded) |
 
 ## Build
 

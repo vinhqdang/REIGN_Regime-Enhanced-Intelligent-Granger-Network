@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{parskip}
+\usepackage{hyperref}
+\pagestyle{empty}
+\begin{document}
+
+\noindent
+Quang-Vinh Dang\\
+British University Vietnam, Hung Yen, Vietnam\\
+vinh.dq4@buv.edu.vn\quad ORCID 0000-0002-3877-8024
+
+\bigskip
+\noindent
+The Editors\\
+\emph{Discover Applied Mathematics}\\
+Springer Nature
+
+\bigskip
+\noindent
+\textbf{Submission ID:} 7d12c900-4ad8-499d-aff6-602fc39f5a1e\quad (revised version 3.0)\\
+\textbf{Title:} Anytime Valid Sequential Testing of Group Synergy in Interventional and Predictive Settings with an Application to Financial Markets
+
+\bigskip
+\noindent
+Dear Dr Wang and Ms Shinde,
+
+Please find enclosed the revised manuscript for the article type \emph{Research}, together with the point-by-point response to the second-round reports.
+
+\paragraph{The work and why it fits the journal.} The manuscript asks whether a group of variables acts on an outcome jointly, beyond the sum of its members' separate contributions, and how this can be decided while data arrive. Existing synergy measures (sufficient-cause interaction indices, joint-effect estimators, information-theoretic decompositions) are fixed-sample. We build on testing by betting and e-processes, which belong to applied probability and sequential statistics, and give two formulations. The interventional test, for a known randomised design, has a sequential null $\theta_t\le0$ and therefore needs no stationarity. The predictive test, ANTE-SG, compares two learned forecasters through a truncated-loss score whose bound is known before each observation, which makes the validity proof exact. We prove validity, power one and a detection-time bound for an oracle bet, a $k$-way extension, and a time-uniform bound on the average advantage of the joint forecaster, and we state when a rejection can be read as an interaction. The empirical part applies the test to $27{,}027$ hypotheses in financial panels and checks it against two placebo designs and a holdout panel. The combination of a rigorous sequential method and a transparent, calibrated application falls within the scope of \emph{Discover Applied Mathematics}.
+
+\paragraph{What changed in this version.} Reviewer~1 recommends acceptance. Reviewer~2 finds the theory sound and asked for clearer wording and four additional experiments, all of which we ran: a second placebo design that keeps the target and the conditioner aligned, an enriched base forecaster, a variance-matched and light-tailed power study, and a holdout panel of twelve assets never used before. These sharpened one conclusion of the earlier version: the excess of real over placebo rejections for daily stress indicators is explained by the dependence between target and conditioner, not by cross-sectional dependence in tail events. The title is rewritten without punctuation, the abstract is below $250$ words, figures follow the journal's lettering and panel conventions, and the references are numbered. The Declarations section lists Ethical approval, Consent to participate and Consent to publish as separate subheadings.
+
+\paragraph{Statements.} The work is original, has not been published before and is not under consideration elsewhere. The author has approved the submission. The study uses only public market data and synthetic simulations; no funding was received and there are no competing interests. Code, data and scripts that reproduce every table and figure are available at \url{https://github.com/vinhqdang/REIGN_Regime-Enhanced-Intelligent-Granger-Network} (folder \texttt{sequential-synergy-causality}). A separate paper on a different method that shares the repository (REIGN, a causal-discovery method for nonstationary time series, already published elsewhere) is unrelated to this submission and shares no text, data or results with it.
+
+Thank you for your time and for the reviewers' careful reports.
+
+\bigskip
+\noindent
+Sincerely,\\
+Quang-Vinh Dang
+
+\end{document}

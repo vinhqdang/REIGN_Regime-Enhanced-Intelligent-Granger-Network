@@ -55,6 +55,7 @@ if __name__ == "__main__":
             sel = dates.year == y
             yrs[int(y)] = float(L[:, sel].max())
         res["max_log10E_by_year"] = yrs
+        np.savez(os.path.join(RES, f"r13_curves_{panel}_{target}.npz"), dates=np.array([str(d_.date()) for d_ in dates]), med=med, p95=p95, mx=mx, nhyp=len(H))
         out[f"{panel}_{target}_lag1"] = res
         ax.plot(dates, med, label="median over hypotheses", color="#4c72b0")
         ax.plot(dates, p95, label="95th percentile", color="#dd8452")

@@ -199,6 +199,18 @@ def main():
 
     json.dump(out, open(os.path.join(RES, "r11_interventional.json"), "w"), indent=2, default=str)
 
+    # ---- save the curves so the paper figure can be drawn in journal style
+    curves = {}
+    for nm, arr in [("null_wald", np.array([r["wald_first"] for r in res_by["null"]])),
+                    ("null_e2", np.array([r["e2_first"] for r in res_by["null"]]))]:
+        p_, lo_, hi_ = cum_fp_curve(arr)
+        curves[nm + "_p"], curves[nm + "_lo"], curves[nm + "_hi"] = p_, lo_, hi_
+    for sc in ("switch", "drift"):
+        for key in ("ep", "e2"):
+            p_, lo_, hi_ = cum_fp_curve(np.array([r[f"{key}_first"] for r in res_by[sc]]))
+            curves[f"{sc}_{key}_p"], curves[f"{sc}_{key}_lo"], curves[f"{sc}_{key}_hi"] = p_, lo_, hi_
+    np.savez(os.path.join(RES, "r11_curves.npz"), **curves)
+
     # ---- figure: cumulative false-positive curves (a) and nonstationary (b)
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8))
     t = np.arange(1, N + 1)

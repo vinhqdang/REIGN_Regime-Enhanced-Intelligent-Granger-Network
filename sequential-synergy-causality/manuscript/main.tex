@@ -816,10 +816,10 @@ streams of length $3000$ with $15$ looks) and are not directly comparable.
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig_interv_typeI.png}
-\caption{Interventional test. Left: cumulative false-positive rate under $\theta=0$ ($2000$ streams, shaded Wilson
-bands) for a Wald test recomputed after every observation and the ANTE e-process. Right: under nonstationary
-nulls with $\theta_t\le0$ the one-sided process stays at zero; the two-sided process rejects because its null is false at times}\label{fig:interv}
+\includegraphics[width=\textwidth]{figures/fig_interv_typeI.png}
+\caption{Interventional test. (a) Cumulative false-positive rate under $\theta=0$ ($2000$ streams, shaded Wilson
+bands) for a Wald test recomputed after every observation and the ANTE e-process; dotted line: $\alpha=0.05$. (b) Under nonstationary
+nulls with $\theta_t\le0$ (``switch'': contrast alternating between $-0.2$ and $0$; ``drift'': linear from $-0.3$ to $0$) the one-sided process stays at zero; the two-sided process rejects because its null is false at times}\label{fig:interv}
 \end{figure}
 
 \paragraph{The clipping argument fails; the new score does not.} We reproduce Example~\ref{ex:clipfail} by
@@ -862,7 +862,7 @@ N10 (persistent sources) & $0/200$ & $\mathbf{34/200}$ $[0.124,0.228]$ & $0/200$
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig_stress.png}
+\includegraphics[width=\textwidth]{figures/fig_stress.png}
 \caption{False-rejection rate of the three procedures under the twelve nulls of Table~\ref{tab:stress}
 (Wilson 95\% intervals; dashed line: $\alpha=0.05$)}\label{fig:stress}
 \end{figure}
@@ -877,8 +877,8 @@ fixed bet; the plug-in bet is evaluated here only empirically.
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/fig_power.png}
-\caption{Power (solid, left axis) and median detection time (dashed, right axis) versus the interaction coefficient, with Wilson and bootstrap bands ($500$ replications per point), for the original test and ANTE-SG}\label{fig:power}
+\includegraphics[width=\textwidth]{figures/fig_power.png}
+\caption{Power (solid lines, left axis; dotted line: $\alpha=0.05$) and median detection time (dashed lines, right axis) versus the interaction coefficient, with Wilson and bootstrap bands ($500$ replications per point), for the original test and ANTE-SG}\label{fig:power}
 \end{figure}
 
 \subsection{Correlated sources and nonlinear alternatives}\label{subsec:exp-corr}
@@ -896,8 +896,8 @@ throughout ($0.73$ at correlation $0.2$, $0.31$ at $0.44$, $0$ from $0.68$).
 \begin{figure}[h]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_corr.png}
-\caption{Correlated sources. Left: false-rejection rate under an additive mechanism. Centre: power against an interaction of strength $0.9$.
-Right: mean raw score (squared-error gap); the four-model score becomes strongly negative with redundancy while the add-versus-joint score stays near zero. Bands: Wilson 95\% intervals ($150$ replications)}\label{fig:corr}
+\caption{Correlated sources. (a) False-rejection rate under an additive mechanism; dashed line: $\alpha=0.05$. (b) Power against an interaction of strength $0.9$.
+(c) Mean raw score (squared-error gap), dashed for the additive and solid for the interaction mechanism; the four-model score becomes strongly negative with redundancy while the add-versus-joint score stays near zero. Bands: Wilson 95\% intervals ($150$ replications)}\label{fig:corr}
 \end{figure}
 
 \paragraph{The test is only as nonparametric as its predictor class.} The dictionary used above (own linear and squared lags plus
@@ -978,8 +978,8 @@ etf16 volatility & default & $0.05$ / $0.00$ & $0.13$ / $0.08$ & $0.23$ / $0.10$
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig_semisyn.png}
-\caption{Power on real financial noise when a known lagged interaction is injected ($40$ real triples per panel): single-hypothesis threshold and family-wise thresholds for $m=660$ and $m=4400$ hypotheses (Wilson bands)}\label{fig:semisyn}
+\includegraphics[width=\textwidth]{figures/fig_semisyn.png}
+\caption{Power on real financial noise when a known lagged interaction is injected ($40$ real triples per panel): single-hypothesis threshold and family-wise thresholds for $m=660$ and $m=4400$ hypotheses (Wilson bands). (a) stocks13 returns conditioned on SPY. (b) etf16 volatility conditioned on $|$SPY$|$; dotted line: power $0.8$}\label{fig:semisyn}
 \end{figure}
 
 \paragraph{Turbulence data are not a valid control.} The SURD turbulence signals (three coarse scales and the finest scale of an energy cascade) look like an ideal real-data positive control for a three-way mechanism, but they fail a placebo check. Using a null that has the same
@@ -1088,7 +1088,7 @@ stocks13 returns, lag 1 & $0$ & $1$ & $2$ & $1$ & $2$ & $1$ \\
 \begin{figure}[h]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_placebo.png}
-\caption{Real versus placebo (circularly shifted target) distribution of the running-maximum evidence for random samples of hypotheses; coinciding curves indicate that real data behave like the true null in the setting}\label{fig:placebo}
+\caption{Real versus placebo (circularly shifted target) distribution of the running-maximum evidence, quantiles at $5$, $25$, $50$, $75$, $95$ and $100\%$, for random samples of hypotheses; coinciding curves indicate that real data behave like the true null in the setting. (a) stocks13 volatility, (b) etf16 returns, (c) hourly12 volatility, (d) crypto10 returns, (e) crypto10 volatility, (f) etf16 stress indicators, (g) stocks13 stress indicators, (h) hourly12 stress indicators, (i) hourly12 returns}\label{fig:placebo}
 \end{figure}
 
 \paragraph{Truncation share.} For the standardised series of the search, $1.5$--$2.3\%$ of the observations lie beyond three predictable standard deviations but carry $34$--$63\%$ of the sum of squares ($36\%$--$54\%$ for daily returns and volatility, $63\%$ for hourly stock volatility), so losses truncated at $c=3$ discard a large share of the variance; this is why the loss units of Section~\ref{subsec:excl} are not untruncated $R^2$.
@@ -1104,7 +1104,7 @@ Because the bound uses the worst-case variance proxy $b_s^2$, it is conservative
 \begin{figure}[h]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_traj.png}
-\caption{Running evidence $\log_{10}E_t$ across all hypotheses of two families (median, $95$th percentile, maximum). Shaded: the 2018 volatility spike, the 2020 COVID window and 2022; dashed: $1/\alpha$; dotted: family-wise threshold}\label{fig:traj}
+\caption{Running evidence $\log_{10}E_t$ across all hypotheses of two families (median, $95$th percentile, maximum). (a) stocks13 volatility, $660$ hypotheses. (b) etf16 returns, $1365$ hypotheses. Shaded: the 2018 volatility spike, the 2020 COVID window and 2022; dashed: $1/\alpha$; dotted: family-wise threshold}\label{fig:traj}
 \end{figure}
 
 \paragraph{Holdout panel.} Because the tuning constants were set in earlier work on the same data, we ran the test, with every constant unchanged, on a panel of twelve daily assets never used in any earlier analysis (holdout12 in Table~\ref{tab:datasets}; $660$ hypotheses per family). For lagged structures the picture is the same as in the main search: returns give $1/660$ raw and $0$ family-wise rejections (largest $\log_{10}E=1.40$) and volatility $3/660$ and $0$ ($1.50$). In the contemporaneous structure returns give $3/660$ and $0$, and volatility gives $6/660$ raw rejections and one family-wise rejection (IWM volatility with the bond funds LQD and IEF as sources, $\log_{10}E=4.65$ against a threshold of $4.12$; the same source pair produces the next two largest values). Both placebo designs reject in at most $3/150$ hypotheses in every holdout family. The holdout panel therefore reproduces the main-search pattern, including an isolated contemporaneous volatility rejection like the one in hourly12, which involves two nearly collinear sources and is a contemporaneous interaction, not Granger-type prediction.
