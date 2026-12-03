@@ -142,7 +142,7 @@ ax.set_xlabel("interaction coefficient $c$")
 ax.set_ylabel("power (Wilson 95% band)")
 ax2.set_ylabel("median detection time (bootstrap band)")
 h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-ax.legend(h1 + h2, l1 + l2, fontsize=7, loc="center right")
+ax.legend(h1 + h2, l1 + l2, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, frameon=False)
 plt.savefig(os.path.join(FIG, "fig_power.png")); plt.close()
 
 # ---- direct copies ------------------------------------------------------

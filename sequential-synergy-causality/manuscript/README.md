@@ -1,6 +1,6 @@
 # ANTE manuscript (revision) — Discover Applied Mathematics
 
-**Status:** revision and response letter submitted on 23 October 2026 (submission ID 7d12c900-4ad8-499d-aff6-602fc39f5a1e); awaiting the editor's decision.
+**Status:** first revision submitted 23 October 2026; decision on 3 December 2026: minor revision (Reviewer 1 recommends acceptance). Second revision (`main.tex`, `response_round2.tex/.pdf`) prepared; deadline 8 December 2026. Submission ID 7d12c900-4ad8-499d-aff6-602fc39f5a1e.
 
 Revised manuscript for Paper 2 (ANTE), prepared with the Springer Nature `sn-jnl`
 LaTeX template (author-year `sn-mathphys-ay` references), together with the
