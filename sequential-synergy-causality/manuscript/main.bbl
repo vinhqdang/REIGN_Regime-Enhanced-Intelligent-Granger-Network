@@ -1,0 +1,800 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{52}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Rothman}{1976}]{rothman1976}
+\begin{barticle}
+\bauthor{\bsnm{Rothman}, \binits{K.J.}}:
+\batitle{Causes}.
+\bjtitle{American Journal of Epidemiology}
+\bvolume{104}(\bissue{6}),
+\bfpage{587}--\blpage{592}
+(\byear{1976})
+\doiurl{10.1093/oxfordjournals.aje.a112335}
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Hosmer and Lemeshow}{1992}]{hosmer1992}
+\begin{barticle}
+\bauthor{\bsnm{Hosmer}, \binits{D.W.}},
+\bauthor{\bsnm{Lemeshow}, \binits{S.}}:
+\batitle{Confidence interval estimation of interaction}.
+\bjtitle{Epidemiology}
+\bvolume{3}(\bissue{5}),
+\bfpage{452}--\blpage{456}
+(\byear{1992})
+\doiurl{10.1097/00001648-199209000-00012}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{VanderWeele and Knol}{2014}]{vanderweele2014}
+\begin{barticle}
+\bauthor{\bsnm{VanderWeele}, \binits{T.J.}},
+\bauthor{\bsnm{Knol}, \binits{M.J.}}:
+\batitle{A tutorial on interaction}.
+\bjtitle{Epidemiologic Methods}
+\bvolume{3}(\bissue{1}),
+\bfpage{33}--\blpage{72}
+(\byear{2014})
+\doiurl{10.1515/em-2013-0005}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{VanderWeele and
+  Richardson}{2012}]{vanderweele2012}
+\begin{barticle}
+\bauthor{\bsnm{VanderWeele}, \binits{T.J.}},
+\bauthor{\bsnm{Richardson}, \binits{T.S.}}:
+\batitle{General theory for interactions in sufficient cause models with
+  dichotomous exposures}.
+\bjtitle{The Annals of Statistics}
+\bvolume{40}(\bissue{4}),
+\bfpage{2128}--\blpage{2161}
+(\byear{2012})
+\doiurl{10.1214/12-AOS1019}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{La~Torre and D'Urso}{2026}]{latorre2026}
+\begin{barticle}
+\bauthor{\bsnm{La~Torre}, \binits{G.}},
+\bauthor{\bsnm{D'Urso}, \binits{P.}}:
+\batitle{Evaluating synergistic effects among multiple factors in disease
+  causation: a new approach using a generalized synergy index}.
+\bjtitle{European Journal of Epidemiology}
+(\byear{2026})
+\doiurl{10.1007/s10654-026-01405-2}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Roquero~Gimenez and
+  Rothenh{\"a}usler}{2023}]{roquero2023}
+\begin{barticle}
+\bauthor{\bsnm{Roquero~Gimenez}, \binits{J.}},
+\bauthor{\bsnm{Rothenh{\"a}usler}, \binits{D.}}:
+\batitle{Causal aggregation: estimation and inference of causal effects by
+  constraint-based data fusion}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{24},
+\bfpage{1}--\blpage{60}
+(\byear{2023})
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Wu and Mao}{2025}]{wu2025}
+\begin{botherref}
+\oauthor{\bsnm{Wu}, \binits{P.}},
+\oauthor{\bsnm{Mao}, \binits{X.}}:
+The promises of multiple experiments: identifying joint distribution of
+  potential outcomes.
+arXiv preprint arXiv:2504.20470
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Williams and Beer}{2010}]{williams2010}
+\begin{botherref}
+\oauthor{\bsnm{Williams}, \binits{P.L.}},
+\oauthor{\bsnm{Beer}, \binits{R.D.}}:
+Nonnegative decomposition of multivariate information.
+arXiv preprint arXiv:1004.2515
+(2010)
+\end{botherref}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Mart{\'i}nez-S{\'a}nchez
+  et~al.}{2024}]{surd2024}
+\begin{barticle}
+\bauthor{\bsnm{Mart{\'i}nez-S{\'a}nchez}, \binits{{\'A}.}},
+\bauthor{\bsnm{Arranz}, \binits{G.}},
+\bauthor{\bsnm{Lozano-Dur{\'a}n}, \binits{A.}}:
+\batitle{Decomposing causality into its synergistic, unique, and redundant
+  components}.
+\bjtitle{Nature Communications}
+\bvolume{15},
+\bfpage{9296}
+(\byear{2024})
+\doiurl{10.1038/s41467-024-53373-4}
+\end{barticle}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Yang et~al.}{2026}]{peid2026}
+\begin{botherref}
+\oauthor{\bsnm{Yang}, \binits{M.}},
+\oauthor{\bsnm{Wang}, \binits{S.}},
+\oauthor{\bsnm{Zhang}, \binits{J.}}:
+Partial effective information decomposition for synergistic causality.
+arXiv preprint arXiv:2605.03267
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Shafer}{2021}]{shafer2021}
+\begin{barticle}
+\bauthor{\bsnm{Shafer}, \binits{G.}}:
+\batitle{Testing by betting: a strategy for statistical and scientific
+  communication}.
+\bjtitle{Journal of the Royal Statistical Society: Series A}
+\bvolume{184}(\bissue{2}),
+\bfpage{407}--\blpage{431}
+(\byear{2021})
+\doiurl{10.1111/rssa.12647}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Ramdas et~al.}{2023}]{ramdas2023}
+\begin{barticle}
+\bauthor{\bsnm{Ramdas}, \binits{A.}},
+\bauthor{\bsnm{Gr{\"u}nwald}, \binits{P.}},
+\bauthor{\bsnm{Vovk}, \binits{V.}},
+\bauthor{\bsnm{Shafer}, \binits{G.}}:
+\batitle{Game-theoretic statistics and safe anytime-valid inference}.
+\bjtitle{Statistical Science}
+\bvolume{38}(\bissue{4}),
+\bfpage{576}--\blpage{601}
+(\byear{2023})
+\doiurl{10.1214/23-STS894}
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Gr{\"u}nwald et~al.}{2024}]{grunwald2024}
+\begin{barticle}
+\bauthor{\bsnm{Gr{\"u}nwald}, \binits{P.}},
+\bauthor{\bsnm{Heide}, \binits{R.}},
+\bauthor{\bsnm{Koolen}, \binits{W.M.}}:
+\batitle{Safe testing}.
+\bjtitle{Journal of the Royal Statistical Society: Series B}
+\bvolume{86}(\bissue{5}),
+\bfpage{1091}--\blpage{1128}
+(\byear{2024})
+\doiurl{10.1093/jrsssb/qkae011}
+\end{barticle}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Howard et~al.}{2021}]{howard2021}
+\begin{barticle}
+\bauthor{\bsnm{Howard}, \binits{S.R.}},
+\bauthor{\bsnm{Ramdas}, \binits{A.}},
+\bauthor{\bsnm{McAuliffe}, \binits{J.}},
+\bauthor{\bsnm{Sekhon}, \binits{J.}}:
+\batitle{Time-uniform, nonparametric, nonasymptotic confidence sequences}.
+\bjtitle{The Annals of Statistics}
+\bvolume{49}(\bissue{2}),
+\bfpage{1055}--\blpage{1080}
+(\byear{2021})
+\doiurl{10.1214/20-AOS1991}
+\end{barticle}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Ville}{1939}]{ville1939}
+\begin{bbook}
+\bauthor{\bsnm{Ville}, \binits{J.}}:
+\bbtitle{{\'E}tude Critique de la Notion de Collectif}.
+\bpublisher{Gauthier-Villars},
+\blocation{Paris}
+(\byear{1939})
+\end{bbook}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Waudby-Smith and
+  Ramdas}{2024}]{waudbysmith2024}
+\begin{barticle}
+\bauthor{\bsnm{Waudby-Smith}, \binits{I.}},
+\bauthor{\bsnm{Ramdas}, \binits{A.}}:
+\batitle{Estimating means of bounded random variables by betting}.
+\bjtitle{Journal of the Royal Statistical Society: Series B}
+\bvolume{86}(\bissue{1}),
+\bfpage{1}--\blpage{27}
+(\byear{2024})
+\doiurl{10.1093/jrsssb/qkad009}
+\end{barticle}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Waudby-Smith
+  et~al.}{2024}]{waudbysmith2024ope}
+\begin{barticle}
+\bauthor{\bsnm{Waudby-Smith}, \binits{I.}},
+\bauthor{\bsnm{Wu}, \binits{L.}},
+\bauthor{\bsnm{Ramdas}, \binits{A.}},
+\bauthor{\bsnm{Karampatziakis}, \binits{N.}},
+\bauthor{\bsnm{Mineiro}, \binits{P.}}:
+\batitle{Anytime-valid off-policy inference for contextual bandits}.
+\bjtitle{ACM/IMS Journal of Data Science}
+\bvolume{1}(\bissue{3}),
+\bfpage{1}--\blpage{42}
+(\byear{2024})
+\doiurl{10.1145/3643693}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Choe and Ramdas}{2024}]{choe2024}
+\begin{barticle}
+\bauthor{\bsnm{Choe}, \binits{Y.J.}},
+\bauthor{\bsnm{Ramdas}, \binits{A.}}:
+\batitle{Comparing sequential forecasters}.
+\bjtitle{Operations Research}
+\bvolume{72}(\bissue{4}),
+\bfpage{1368}--\blpage{1387}
+(\byear{2024})
+\doiurl{10.1287/opre.2021.0792}
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Gr{\"u}nwald et~al.}{2024}]{grunwald2024ci}
+\begin{barticle}
+\bauthor{\bsnm{Gr{\"u}nwald}, \binits{P.}},
+\bauthor{\bsnm{Henzi}, \binits{A.}},
+\bauthor{\bsnm{Lardy}, \binits{T.}}:
+\batitle{Anytime-valid tests of conditional independence under model-{X}}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{119}(\bissue{546}),
+\bfpage{1554}--\blpage{1565}
+(\byear{2024})
+\doiurl{10.1080/01621459.2023.2205607}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Podkopaev et~al.}{2023}]{podkopaev2023}
+\begin{bchapter}
+\bauthor{\bsnm{Podkopaev}, \binits{A.}},
+\bauthor{\bsnm{Bl{\"o}baum}, \binits{P.}},
+\bauthor{\bsnm{Kasiviswanathan}, \binits{S.P.}},
+\bauthor{\bsnm{Ramdas}, \binits{A.}}:
+\bctitle{Sequential kernelized independence testing}.
+In: \bbtitle{Proceedings of the 40th International Conference on Machine
+  Learning}.
+\bsertitle{Proceedings of Machine Learning Research},
+vol. \bseriesno{202},
+pp. \bfpage{27957}--\blpage{27993}.
+\bpublisher{PMLR},
+\blocation{Honolulu, Hawaii, USA}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Lee}{2013}]{lee2013}
+\begin{barticle}
+\bauthor{\bsnm{Lee}, \binits{W.-C.}}:
+\batitle{Assessing causal mechanistic interactions: a peril ratio index of
+  synergy based on multiplicativity}.
+\bjtitle{PLoS ONE}
+\bvolume{8}(\bissue{6}),
+\bfpage{67424}
+(\byear{2013})
+\doiurl{10.1371/journal.pone.0067424}
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Lin and Lee}{2018}]{lin2018}
+\begin{barticle}
+\bauthor{\bsnm{Lin}, \binits{J.-H.}},
+\bauthor{\bsnm{Lee}, \binits{W.-C.}}:
+\batitle{Testing for sufficient-cause gene--gene interactions under the
+  assumptions of independence and hardy--weinberg equilibrium}.
+\bjtitle{Scientific Reports}
+\bvolume{8},
+\bfpage{9223}
+(\byear{2018})
+\doiurl{10.1038/s41598-018-27660-2}
+\end{barticle}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Balgi et~al.}{2024}]{balgi2024}
+\begin{botherref}
+\oauthor{\bsnm{Balgi}, \binits{S.}},
+\oauthor{\bsnm{Daoud}, \binits{A.}},
+\oauthor{\bsnm{Pe{\~n}a}, \binits{J.M.}},
+\oauthor{\bsnm{Wodtke}, \binits{G.T.}},
+\oauthor{\bsnm{Zhou}, \binits{J.}}:
+Deep learning with dags.
+arXiv preprint arXiv:2401.06864
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{McGill}{1954}]{mcgill1954}
+\begin{barticle}
+\bauthor{\bsnm{McGill}, \binits{W.J.}}:
+\batitle{Multivariate information transmission}.
+\bjtitle{Psychometrika}
+\bvolume{19}(\bissue{2}),
+\bfpage{97}--\blpage{116}
+(\byear{1954})
+\doiurl{10.1007/BF02289159}
+\end{barticle}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Lyu et~al.}{2026}]{lyu2026}
+\begin{barticle}
+\bauthor{\bsnm{Lyu}, \binits{A.}},
+\bauthor{\bsnm{Clark}, \binits{A.}},
+\bauthor{\bsnm{Raviv}, \binits{N.}}:
+\batitle{Multivariate partial information decomposition: constructions,
+  inconsistencies, and alternative measures}.
+\bjtitle{Physical Review E}
+\bvolume{113},
+\bfpage{034102}
+(\byear{2026})
+\doiurl{10.1103/8rzp-w5z1}
+\end{barticle}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Rosas et~al.}{2019}]{rosas2019}
+\begin{barticle}
+\bauthor{\bsnm{Rosas}, \binits{F.E.}},
+\bauthor{\bsnm{Mediano}, \binits{P.A.M.}},
+\bauthor{\bsnm{Gastpar}, \binits{M.}},
+\bauthor{\bsnm{Jensen}, \binits{H.J.}}:
+\batitle{Quantifying high-order interdependencies via multivariate extensions
+  of the mutual information}.
+\bjtitle{Physical Review E}
+\bvolume{100}(\bissue{3}),
+\bfpage{032305}
+(\byear{2019})
+\doiurl{10.1103/PhysRevE.100.032305}
+\end{barticle}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Granger}{1969}]{granger1969}
+\begin{barticle}
+\bauthor{\bsnm{Granger}, \binits{C.W.J.}}:
+\batitle{Investigating causal relations by econometric models and
+  cross-spectral methods}.
+\bjtitle{Econometrica}
+\bvolume{37}(\bissue{3}),
+\bfpage{424}--\blpage{438}
+(\byear{1969})
+\doiurl{10.2307/1912791}
+\end{barticle}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Geweke}{1982}]{geweke1982}
+\begin{barticle}
+\bauthor{\bsnm{Geweke}, \binits{J.}}:
+\batitle{Measurement of linear dependence and feedback between multiple time
+  series}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{77}(\bissue{378}),
+\bfpage{304}--\blpage{313}
+(\byear{1982})
+\doiurl{10.1080/01621459.1982.10477803}
+\end{barticle}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Schreiber}{2000}]{schreiber2000}
+\begin{barticle}
+\bauthor{\bsnm{Schreiber}, \binits{T.}}:
+\batitle{Measuring information transfer}.
+\bjtitle{Physical Review Letters}
+\bvolume{85}(\bissue{2}),
+\bfpage{461}--\blpage{464}
+(\byear{2000})
+\doiurl{10.1103/PhysRevLett.85.461}
+\end{barticle}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Barnett et~al.}{2009}]{barnett2009}
+\begin{barticle}
+\bauthor{\bsnm{Barnett}, \binits{L.}},
+\bauthor{\bsnm{Barrett}, \binits{A.B.}},
+\bauthor{\bsnm{Seth}, \binits{A.K.}}:
+\batitle{Granger causality and transfer entropy are equivalent for gaussian
+  variables}.
+\bjtitle{Physical Review Letters}
+\bvolume{103}(\bissue{23}),
+\bfpage{238701}
+(\byear{2009})
+\doiurl{10.1103/PhysRevLett.103.238701}
+\end{barticle}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Stramaglia et~al.}{2014}]{stramaglia2014}
+\begin{barticle}
+\bauthor{\bsnm{Stramaglia}, \binits{S.}},
+\bauthor{\bsnm{Cortes}, \binits{J.M.}},
+\bauthor{\bsnm{Marinazzo}, \binits{D.}}:
+\batitle{Synergy and redundancy in the granger causal analysis of dynamical
+  networks}.
+\bjtitle{New Journal of Physics}
+\bvolume{16},
+\bfpage{105003}
+(\byear{2014})
+\doiurl{10.1088/1367-2630/16/10/105003}
+\end{barticle}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{Scagliarini et~al.}{2020}]{scagliarini2020}
+\begin{barticle}
+\bauthor{\bsnm{Scagliarini}, \binits{T.}},
+\bauthor{\bsnm{Faes}, \binits{L.}},
+\bauthor{\bsnm{Marinazzo}, \binits{D.}},
+\bauthor{\bsnm{Stramaglia}, \binits{S.}},
+\bauthor{\bsnm{Mantegna}, \binits{R.N.}}:
+\batitle{Synergistic information transfer in the global system of financial
+  markets}.
+\bjtitle{Entropy}
+\bvolume{22}(\bissue{9}),
+\bfpage{1000}
+(\byear{2020})
+\doiurl{10.3390/e22091000}
+\end{barticle}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{Diebold and Y{\i}lmaz}{2014}]{diebold2014}
+\begin{barticle}
+\bauthor{\bsnm{Diebold}, \binits{F.X.}},
+\bauthor{\bsnm{Y{\i}lmaz}, \binits{K.}}:
+\batitle{On the network topology of variance decompositions: measuring the
+  connectedness of financial firms}.
+\bjtitle{Journal of Econometrics}
+\bvolume{182}(\bissue{1}),
+\bfpage{119}--\blpage{134}
+(\byear{2014})
+\doiurl{10.1016/j.jeconom.2014.04.012}
+\end{barticle}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{Billio et~al.}{2012}]{billio2012}
+\begin{barticle}
+\bauthor{\bsnm{Billio}, \binits{M.}},
+\bauthor{\bsnm{Getmansky}, \binits{M.}},
+\bauthor{\bsnm{Lo}, \binits{A.W.}},
+\bauthor{\bsnm{Pelizzon}, \binits{L.}}:
+\batitle{Econometric measures of connectedness and systemic risk in the finance
+  and insurance sectors}.
+\bjtitle{Journal of Financial Economics}
+\bvolume{104}(\bissue{3}),
+\bfpage{535}--\blpage{559}
+(\byear{2012})
+\doiurl{10.1016/j.jfineco.2011.12.010}
+\end{barticle}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{Dang et~al.}{2026a}]{dang2026reign}
+\begin{barticle}
+\bauthor{\bsnm{Dang}, \binits{Q.-V.}},
+\bauthor{\bsnm{Dinh}, \binits{M.N.}},
+\bauthor{\bsnm{Le}, \binits{D.}},
+\bauthor{\bsnm{Nguyen}, \binits{D.-M.}}:
+\batitle{{REIGN}: Regime-enhanced intelligent {G}ranger network for
+  nonstationary causal discovery}.
+\bjtitle{Journal of Data Science and Intelligent Systems}
+(\byear{2026})
+\doiurl{10.47852/bonviewJDSIS620210441}
+\end{barticle}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Dang et~al.}{2026b}]{dang2026spade}
+\begin{barticle}
+\bauthor{\bsnm{Dang}, \binits{Q.-V.}},
+\bauthor{\bsnm{Le}, \binits{D.}},
+\bauthor{\bsnm{Dinh}, \binits{M.N.}}:
+\batitle{{SPADE}: Spline additive-noise {DAG} estimation for interpretable
+  nonlinear causal discovery in managerial decision support}.
+\bjtitle{Array}
+\bvolume{32},
+\bfpage{101335}
+(\byear{2026})
+\doiurl{10.1016/j.array.2026.101335}
+\end{barticle}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Dang et~al.}{2026c}]{dang2026confide}
+\begin{barticle}
+\bauthor{\bsnm{Dang}, \binits{Q.-V.}},
+\bauthor{\bsnm{Nguyen}, \binits{N.-S.-A.}},
+\bauthor{\bsnm{Vo}, \binits{T.-B.-D.}}:
+\batitle{{CONFIDE}: {CON}formal free inference for distribution-free estimation
+  in causal competing risks}.
+\bjtitle{Mathematics}
+\bvolume{14}(\bissue{2}),
+\bfpage{383}
+(\byear{2026})
+\doiurl{10.3390/math14020383}
+\end{barticle}
+\endbibitem
+
+%%% 38
+\bibitem[\protect\citeauthoryear{Choi}{2026}]{choi2026}
+\begin{barticle}
+\bauthor{\bsnm{Choi}, \binits{I.}}:
+\batitle{Asymmetric and time-varying lag structures in {B}itcoin's {K}imchi
+  premium: rolling-window evidence from {G}ranger causality and transfer
+  entropy}.
+\bjtitle{Mathematics}
+\bvolume{14}(\bissue{9}),
+\bfpage{1501}
+(\byear{2026})
+\doiurl{10.3390/math14091501}
+\end{barticle}
+\endbibitem
+
+%%% 39
+\bibitem[\protect\citeauthoryear{Wasserman et~al.}{2020}]{wasserman2020}
+\begin{barticle}
+\bauthor{\bsnm{Wasserman}, \binits{L.}},
+\bauthor{\bsnm{Ramdas}, \binits{A.}},
+\bauthor{\bsnm{Balakrishnan}, \binits{S.}}:
+\batitle{Universal inference}.
+\bjtitle{Proceedings of the National Academy of Sciences}
+\bvolume{117}(\bissue{29}),
+\bfpage{16880}--\blpage{16890}
+(\byear{2020})
+\doiurl{10.1073/pnas.1922664117}
+\end{barticle}
+\endbibitem
+
+%%% 40
+\bibitem[\protect\citeauthoryear{Johari et~al.}{2022}]{johari2022}
+\begin{barticle}
+\bauthor{\bsnm{Johari}, \binits{R.}},
+\bauthor{\bsnm{Koomen}, \binits{P.}},
+\bauthor{\bsnm{Pekelis}, \binits{L.}},
+\bauthor{\bsnm{Walsh}, \binits{D.}}:
+\batitle{Always valid inference: continuous monitoring of {A/B} tests}.
+\bjtitle{Operations Research}
+\bvolume{70}(\bissue{3}),
+\bfpage{1806}--\blpage{1821}
+(\byear{2022})
+\doiurl{10.1287/opre.2021.2135}
+\end{barticle}
+\endbibitem
+
+%%% 41
+\bibitem[\protect\citeauthoryear{Pocock}{1977}]{pocock1977}
+\begin{barticle}
+\bauthor{\bsnm{Pocock}, \binits{S.J.}}:
+\batitle{Group sequential methods in the design and analysis of clinical
+  trials}.
+\bjtitle{Biometrika}
+\bvolume{64}(\bissue{2}),
+\bfpage{191}--\blpage{199}
+(\byear{1977})
+\doiurl{10.1093/biomet/64.2.191}
+\end{barticle}
+\endbibitem
+
+%%% 42
+\bibitem[\protect\citeauthoryear{O'Brien and Fleming}{1979}]{obrienfleming1979}
+\begin{barticle}
+\bauthor{\bsnm{O'Brien}, \binits{P.C.}},
+\bauthor{\bsnm{Fleming}, \binits{T.R.}}:
+\batitle{A multiple testing procedure for clinical trials}.
+\bjtitle{Biometrics}
+\bvolume{35}(\bissue{3}),
+\bfpage{549}--\blpage{556}
+(\byear{1979})
+\doiurl{10.2307/2530245}
+\end{barticle}
+\endbibitem
+
+%%% 43
+\bibitem[\protect\citeauthoryear{Lan and DeMets}{1983}]{landemets1983}
+\begin{barticle}
+\bauthor{\bsnm{Lan}, \binits{K.K.G.}},
+\bauthor{\bsnm{DeMets}, \binits{D.L.}}:
+\batitle{Discrete sequential boundaries for clinical trials}.
+\bjtitle{Biometrika}
+\bvolume{70}(\bissue{3}),
+\bfpage{659}--\blpage{663}
+(\byear{1983})
+\doiurl{10.1093/biomet/70.3.659}
+\end{barticle}
+\endbibitem
+
+%%% 44
+\bibitem[\protect\citeauthoryear{Vovk and Wang}{2021}]{vovk2021}
+\begin{barticle}
+\bauthor{\bsnm{Vovk}, \binits{V.}},
+\bauthor{\bsnm{Wang}, \binits{R.}}:
+\batitle{E-values: calibration, combination and applications}.
+\bjtitle{The Annals of Statistics}
+\bvolume{49}(\bissue{3}),
+\bfpage{1736}--\blpage{1754}
+(\byear{2021})
+\doiurl{10.1214/20-AOS2020}
+\end{barticle}
+\endbibitem
+
+%%% 45
+\bibitem[\protect\citeauthoryear{Wang and Ramdas}{2022}]{wang2022}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{R.}},
+\bauthor{\bsnm{Ramdas}, \binits{A.}}:
+\batitle{False discovery rate control with e-values}.
+\bjtitle{Journal of the Royal Statistical Society: Series B}
+\bvolume{84}(\bissue{3}),
+\bfpage{822}--\blpage{852}
+(\byear{2022})
+\doiurl{10.1111/rssb.12489}
+\end{barticle}
+\endbibitem
+
+%%% 46
+\bibitem[\protect\citeauthoryear{Jha}{2026}]{jha2026}
+\begin{botherref}
+\oauthor{\bsnm{Jha}, \binits{A.}}:
+Distributional {G}ranger Causality: Identification, Sequential Inference, and
+  Adaptive Testing.
+arXiv preprint arXiv:2606.22230
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 47
+\bibitem[\protect\citeauthoryear{Ljung}{1999}]{ljung1999}
+\begin{bbook}
+\bauthor{\bsnm{Ljung}, \binits{L.}}:
+\bbtitle{System Identification: Theory for the User},
+\bedition{2}nd edn.
+\bpublisher{Prentice Hall},
+\blocation{Upper Saddle River, NJ}
+(\byear{1999})
+\end{bbook}
+\endbibitem
+
+%%% 48
+\bibitem[\protect\citeauthoryear{Dawid}{1984}]{dawid1984}
+\begin{barticle}
+\bauthor{\bsnm{Dawid}, \binits{A.P.}}:
+\batitle{Present position and potential developments: some personal views.
+  statistical theory: the prequential approach}.
+\bjtitle{Journal of the Royal Statistical Society: Series A}
+\bvolume{147}(\bissue{2}),
+\bfpage{278}--\blpage{292}
+(\byear{1984})
+\doiurl{10.2307/2981683}
+\end{barticle}
+\endbibitem
+
+%%% 49
+\bibitem[\protect\citeauthoryear{Clark and West}{2007}]{clarkwest2007}
+\begin{barticle}
+\bauthor{\bsnm{Clark}, \binits{T.E.}},
+\bauthor{\bsnm{West}, \binits{K.D.}}:
+\batitle{Approximately normal tests for equal predictive accuracy in nested
+  models}.
+\bjtitle{Journal of Econometrics}
+\bvolume{138}(\bissue{1}),
+\bfpage{291}--\blpage{311}
+(\byear{2007})
+\doiurl{10.1016/j.jeconom.2006.05.023}
+\end{barticle}
+\endbibitem
+
+%%% 50
+\bibitem[\protect\citeauthoryear{Wilson}{1927}]{wilson1927}
+\begin{barticle}
+\bauthor{\bsnm{Wilson}, \binits{E.B.}}:
+\batitle{Probable inference, the law of succession, and statistical inference}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{22}(\bissue{158}),
+\bfpage{209}--\blpage{212}
+(\byear{1927})
+\end{barticle}
+\endbibitem
+
+%%% 51
+\bibitem[\protect\citeauthoryear{Rahimi and Recht}{2007}]{rahimirecht2007}
+\begin{bchapter}
+\bauthor{\bsnm{Rahimi}, \binits{A.}},
+\bauthor{\bsnm{Recht}, \binits{B.}}:
+\bctitle{Random features for large-scale kernel machines}.
+In: \bbtitle{Advances in Neural Information Processing Systems},
+vol. \bseriesno{20},
+pp. \bfpage{1177}--\blpage{1184}
+(\byear{2007})
+\end{bchapter}
+\endbibitem
+
+%%% 52
+\bibitem[\protect\citeauthoryear{Azuma}{1967}]{azuma1967}
+\begin{barticle}
+\bauthor{\bsnm{Azuma}, \binits{K.}}:
+\batitle{Weighted sums of certain dependent random variables}.
+\bjtitle{Tohoku Mathematical Journal}
+\bvolume{19}(\bissue{3}),
+\bfpage{357}--\blpage{367}
+(\byear{1967})
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}
